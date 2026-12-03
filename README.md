@@ -13,7 +13,7 @@ A personal finance dashboard for salary, expenses, savings, budgets, and remitta
 - **Income and expenses** with searchable records, editable categories, and shortcuts for salary and daily expenses.
 - **Balances and cash flow** across cash, bank, wallet, and savings accounts, with monthly and financial-year views.
 - **Budgets and savings goals** with progress, deposits, withdrawals, and recurring entries.
-- **Remittances to Bangladesh** with a record of amounts sent and a separate payout estimator. The estimator uses a provider rate you enter and shows the amount before fees.
+- **Remittances** with transfer history and a payout estimator that uses the sending and receiving countries saved in Settings. The estimator uses the provider rate you enter and shows the amount before fees.
 - **14 currencies** including SAR, BDT, PHP, IDR, PKR, INR, NPR, LKR, EGP, SDG, ETB, KES, UGX, and USD. The default base currency is SAR, and the app uses Asia/Riyadh dates.
 
 ## Set up your Google Sheet
@@ -34,6 +34,10 @@ You need a Google account with access to Google Sheets and Apps Script. The Goog
 4. Open **Budgets** to add a limit for an expense category and month. Use **Savings** to create a goal and record deposits or withdrawals.
 
 Account balances and budgets use the base currency. For an entry in a different currency, enter the number of base-currency units per one unit of the transaction currency. Savings deposits and withdrawals move money between accounts and leave the combined balance unchanged. A savings goal’s initial amount allocates funds already saved and does not create an account movement.
+
+### Remittance countries
+
+When upgrading an existing installation, run **setupDatabase** again after replacing the project files. It adds the country columns to the existing Settings tab. The default route is Saudi Arabia to Bangladesh. Select **Edit settings** to change the sending and receiving countries. The picker covers the countries whose currencies the ledger supports. The route sets the currencies for new remittance entries and estimates. Existing transfers remain in the ledger under their recorded currencies.
 
 ### Recurring entries
 

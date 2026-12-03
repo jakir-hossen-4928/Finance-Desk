@@ -5,10 +5,14 @@
   budgets: ['Monthly Budgets', 'Budget ID|Month|Year|Category|Budget Amount|Notes', 'id month year category amount notes'],
   goals: ['Savings Goals', 'Goal ID|Goal Name|Target Amount|Initial Saved Amount|Target Date|Description|Status|Created At', 'id name target initial date description status created'],
   recurring: ['Recurring Transactions', 'Recurring ID|Transaction Type|Category|Amount|Account|Frequency|Next Due Date|Description|Status', 'id type category amount account frequency date description status'],
-  settings: ['Settings', 'User Name|Base Currency|Timezone|Theme|Date Format|Monthly Savings Target|Financial Year Start', 'name currency timezone theme format target yearStart'],
+  settings: ['Settings', 'User Name|Base Currency|Timezone|Theme|Date Format|Monthly Savings Target|Financial Year Start|Sending Country|Receiving Country', 'name currency timezone theme format target yearStart sendingCountry receivingCountry'],
 };
 const TZ = 'Asia/Riyadh';
 const CURRENCIES = ['SAR', 'BDT', 'PHP', 'IDR', 'PKR', 'INR', 'NPR', 'LKR', 'EGP', 'SDG', 'ETB', 'KES', 'UGX', 'USD'];
+const COUNTRY_CURRENCIES = {
+  SA: 'SAR', BD: 'BDT', PH: 'PHP', ID: 'IDR', PK: 'PKR', IN: 'INR', NP: 'NPR',
+  LK: 'LKR', EG: 'EGP', SD: 'SDG', ET: 'ETB', KE: 'KES', UG: 'UGX', US: 'USD',
+};
 const TYPES = ['Income', 'Expense', 'Savings Deposit', 'Savings Withdrawal', 'Account Transfer'];
 const ACCOUNT_TYPES = ['Cash', 'Bank', 'Wallet', 'Savings'];
 const FREQUENCIES = ['Weekly', 'Monthly', 'Yearly'];
@@ -36,7 +40,15 @@ function setupDatabase() {
       const sheet = book.getSheetByName(name) || book.insertSheet(name);
       if (sheet.getLastRow()) {
         const found = sheet.getRange(1, 1, 1, columns.length).getValues()[0];
-        if (columns.some((column, i) => column !== found[i])) throw new Error('Unexpected headers in ' + name + '. Existing cells were preserved.');
+        const legacySettings = name === 'Settings' && columns.every((column, i) => found[i] === (i < 7 ? column : ''));
+        if (legacySettings) {
+          const added = sheet.getRange(1, 8, 1, 2);
+          const existingCells = sheet.getRange(1, 8, sheet.getLastRow(), 2).getValues();
+          if (existingCells.some(row => row.some(value => value !== ''))) throw new Error('Unexpected cells in Settings. Existing cells were preserved.');
+          added.setValues([columns.slice(7)]).setBackground('#12362f').setFontColor('#ffffff').setFontWeight('bold');
+        } else if (columns.some((column, i) => column !== found[i])) {
+          throw new Error('Unexpected headers in ' + name + '. Existing cells were preserved.');
+        }
       } else {
         sheet.getRange(1, 1, 1, columns.length).setValues([columns])
           .setBackground('#12362f').setFontColor('#ffffff').setFontWeight('bold');
@@ -170,6 +182,8 @@ function date_(value) {
 function state_(book) {
   const data = Object.fromEntries(Object.keys(SCHEMA).map(key => [key, read_(book, key)]));
   data.settings = data.settings[0];
+  data.settings.sendingCountry = Object.hasOwn(COUNTRY_CURRENCIES, data.settings.sendingCountry) ? data.settings.sendingCountry : 'SA';
+  data.settings.receivingCountry = Object.hasOwn(COUNTRY_CURRENCIES, data.settings.receivingCountry) ? data.settings.receivingCountry : 'BD';
   return data;
 }
 function account_(data, id, existing) {
@@ -193,6 +207,7 @@ function getFinance() {
     }
     delete data.settings.row;
     data.currencies = CURRENCIES.slice();
+    data.countryCurrencies = COUNTRY_CURRENCIES;
     return data;
   });
 }
@@ -310,6 +325,8 @@ function saveFinance(key, input) {
           name: text_(input.name), currency: option_(input.currency, CURRENCIES), timezone: TZ,
           theme: option_(input.theme, THEMES), format: option_(input.format, FORMATS),
           target: money_(input.target || 0), yearStart: integer_(input.yearStart, 1, 12),
+          sendingCountry: option_(input.sendingCountry ?? previous.sendingCountry, Object.keys(COUNTRY_CURRENCIES)),
+          receivingCountry: option_(input.receivingCountry ?? previous.receivingCountry, Object.keys(COUNTRY_CURRENCIES)),
         };
         if (item.currency !== previous.currency) {
           if (transactions.length || data.budgets.length || data.goals.length || data.recurring.length ||

@@ -7,14 +7,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <style>
-:root{color-scheme:light;--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--muted:#475569;--line:#dce3ed;--accent:#1d4ed8;--primary:#1d4ed8;--on-primary:#ffffff;--soft:#eff6ff;--hover:#f1f5f9;--warn:#b42318;--plot:#2563eb;--plot-alt:#94a3b8;--backdrop:#0f172a80}
+:root{color-scheme:light;--bg:#f4f7f6;--surface:#ffffff;--ink:#142b25;--muted:#4d635c;--line:#d4e0dc;--accent:#09604c;--primary:#0c6651;--on-primary:#ffffff;--soft:#e4f2ec;--hover:#edf4f1;--warn:#a1292a;--plot:#13836b;--plot-alt:#667d9d;--backdrop:#142b2580}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f172a;--surface:#172033;--ink:#f1f5f9;--muted:#bac7db;--line:#35445c;--accent:#93b9ff;--primary:#2563eb;--soft:#213761;--hover:#233149;--warn:#ffb4a8;--plot:#77a7ff;--plot-alt:#94a3b8;--backdrop:#020617b3}
 @media(prefers-color-scheme:dark){:root[data-theme=system]{color-scheme:dark;--bg:#0f172a;--surface:#172033;--ink:#f1f5f9;--muted:#bac7db;--line:#35445c;--accent:#93b9ff;--primary:#2563eb;--soft:#213761;--hover:#233149;--warn:#ffb4a8;--plot:#77a7ff;--plot-alt:#94a3b8;--backdrop:#020617b3}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Segoe UI',system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.6;cursor:wait}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .layout{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}aside{background:var(--surface);color:var(--muted);border-inline-end:1px solid var(--line);padding:28px 16px}aside strong{color:var(--ink);font-size:19px;display:flex;gap:10px;align-items:center;margin:0 8px 30px}nav{display:grid;gap:5px}nav button{display:flex;align-items:center;gap:11px;background:transparent;border:0;color:inherit;text-align:left;padding:10px 12px;border-radius:9px;white-space:nowrap}nav button[aria-current=page]{background:var(--soft);color:var(--accent);font-weight:600}nav button:hover:not([aria-current=page]){background:var(--hover)}svg{width:18px;height:18px;vertical-align:middle;flex-shrink:0}
-main{padding:28px clamp(16px,4vw,56px) 46px;max-width:1600px;width:100%;margin-inline:auto;align-self:start}header,.toolbar,.actions,.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions,.toolbar{justify-content:flex-start}.toolbar{margin:16px 0}.toolbar label{min-width:130px}.toolbar input[type=search]{min-width:210px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.1}h2{font-size:19px;letter-spacing:-.02em}h3{font-size:16px}.muted,small{color:var(--muted)}header p{margin-top:6px}#status{min-height:1.5em;margin:8px 0;color:var(--muted)}#status.error,.negative{color:var(--warn)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--ink)}.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}.btn:hover{filter:brightness(.94)}.danger{color:var(--warn)}label{display:grid;gap:4px;color:var(--muted);font-size:13px;font-weight:600}input,select,textarea{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}textarea{resize:vertical}
-.metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin-bottom:16px}.panel,.metric{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;min-width:0}.metric{display:grid;gap:7px}.metric small{font-weight:600}.metric strong{font-size:clamp(17px,2vw,25px);letter-spacing:-.035em;overflow-wrap:anywhere}.metric:first-child{background:var(--soft)}.section-title{margin:22px 0 10px}.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.chart{height:230px;margin-top:12px}.table-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 13px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px;background:var(--surface)}tr:last-child td{border-bottom:0}td:last-child .actions{flex-wrap:nowrap}.empty{padding:18px}.goal-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.goal-grid p,.goal-grid progress{margin:6px 0}progress{width:100%;accent-color:var(--accent)}.pill{background:var(--soft);color:var(--ink);border-radius:12px;padding:2px 8px;font-size:12px}
+main{padding:28px clamp(16px,4vw,56px) 46px;max-width:1600px;width:100%;margin-inline:auto;align-self:start}header,.toolbar,.actions,.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions,.toolbar{justify-content:flex-start}.toolbar{margin:16px 0}.toolbar label{min-width:130px}.toolbar input[type=search]{min-width:210px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;line-height:1.1}h2{font-size:19px;letter-spacing:-.02em}h3{font-size:16px}.muted,small{color:var(--muted)}header p{margin-top:6px}#status{min-height:1.5em;margin:8px 0;color:var(--muted)}#status.error,.negative{color:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--ink)}.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}.btn:hover{background:var(--hover)}.primary:hover{background:light-dark(#095342,#1d4ed8)}.danger{color:var(--warn)}label{display:grid;gap:4px;color:var(--muted);font-size:13px;font-weight:600}input,select,textarea{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}textarea{resize:vertical}
+.metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin-bottom:16px}.panel,.metric{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;min-width:0}.metric{display:grid;gap:7px}.metric small{font-weight:600}.metric strong{font-size:clamp(17px,2vw,25px);letter-spacing:-.035em;overflow-wrap:anywhere}.metric:first-child{background:var(--soft)}.section-title{margin:22px 0 10px}.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.chart{height:230px;margin-top:12px}.table-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 13px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px;background:light-dark(#edf4f1,var(--surface))}tr:last-child td{border-bottom:0}td:last-child .actions{flex-wrap:nowrap}.empty{padding:18px}.goal-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.goal-grid p,.goal-grid progress{margin:6px 0}progress{width:100%;accent-color:var(--accent)}.pill{background:var(--soft);color:var(--ink);border-radius:12px;padding:2px 8px;font-size:12px}
 dialog{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(94vw,550px);max-height:90vh}dialog::backdrop{background:var(--backdrop)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}.wide{grid-column:1/-1}#form-error{color:var(--warn);margin:6px 0}
 @media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}aside{padding:12px 16px}aside strong{margin:0 0 8px}nav{display:flex;overflow:auto;padding:3px}main{padding-top:20px}.metric{padding:12px}}
 @media(max-width:380px){.fields{grid-template-columns:1fr}}
@@ -23,7 +23,7 @@ body{font-variant-numeric:tabular-nums}
 .layout{grid-template-columns:208px minmax(0,1fr)}
 aside{padding:24px 14px;position:sticky;top:0;align-self:start;min-height:100vh;min-height:100dvh;max-height:100dvh;overflow:auto}
 .brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 26px}
-aside .brand-row strong{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.03em}
+aside .brand-row strong{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.03em;color:var(--accent)}
 
 nav button{min-height:42px}
 #menu-toggle{display:none;color:var(--muted);border-color:var(--line);background:transparent}
@@ -33,11 +33,9 @@ h1{font-size:clamp(28px,3vw,38px)}
 .period-toolbar{margin:18px 0 14px;gap:8px}.period-toolbar label{display:flex;align-items:center;gap:8px;min-width:0}.period-toolbar select{width:auto}
 .panel,.metric{border-radius:15px}
 .overview{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
-.balance-hero{padding:clamp(18px,3vw,30px);background:var(--surface);color:var(--ink);display:grid;align-content:space-between;gap:20px}
-.balance-hero .eyebrow{color:var(--accent)}
-.eyebrow{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
-.balance-hero h2{font-size:13px;letter-spacing:0;color:var(--muted);margin-top:12px}
-.balance-value{font-size:clamp(30px,3.65vw,58px);line-height:1.05;letter-spacing:-.06em;overflow-wrap:anywhere}
+.balance-hero{padding:clamp(18px,3vw,30px);background:light-dark(#eaf4ef,var(--surface));color:var(--ink);display:grid;align-content:space-between;gap:20px}
+.balance-hero h2{font-size:13px;letter-spacing:0;color:var(--muted);margin-bottom:7px}
+.balance-value{font-size:clamp(30px,3.65vw,58px);line-height:1.05;letter-spacing:-.04em;overflow-wrap:anywhere}
 .balance-secondary{display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:12px;border-top:1px solid var(--line)}
 .balance-secondary strong{display:block;font-size:16px;overflow-wrap:anywhere}
 .dashboard-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -56,6 +54,9 @@ h1{font-size:clamp(28px,3vw,38px)}
 .share-track{display:block;height:4px;border-radius:6px;background:var(--soft);overflow:hidden}.share-track span{display:block;height:100%;background:var(--plot);border-radius:6px}
 .fiscal-table{margin-top:10px;color:var(--muted)}.fiscal-table summary{cursor:pointer;margin:6px 0}.fiscal-table .table-wrap{margin-top:8px}
 .estimate-result{font-size:22px;font-weight:700;overflow-wrap:anywhere}.country-flow{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+.country-flow{flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}::selection{background:var(--soft);color:var(--ink)}
+input,select,textarea{border-color:light-dark(#788e85,#8190a5);caret-color:var(--accent)}
 .table-wrap{min-width:0}td{overflow-wrap:anywhere;max-width:32ch}
 @media(min-width:1800px){.dashboard-panels{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.overview{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.dashboard-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.chart{height:280px}}
 @media(max-width:1120px){.layout{grid-template-columns:174px minmax(0,1fr)}.dashboard-panels{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}}
@@ -81,6 +82,9 @@ const icons = () => window.lucide?.createIcons();
 const types = ['Income','Expense','Savings Deposit','Savings Withdrawal','Account Transfer'];
 const currencyNames = new Intl.DisplayNames(['en'],{type:'currency'});
 const currencyOptions = codes => codes.map(code => [code,code+' – '+currencyNames.of(code)]);
+const countryNames = new Intl.DisplayNames(['en'],{type:'region'});
+const countryOptions = () => Object.keys(data.countryCurrencies).map(code => [code,countryNames.of(code)])
+  .sort((a,b) => a[1].localeCompare(b[1]));
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const sections = {Dashboard:'layout-dashboard', Income:'arrow-down-left', Expenses:'receipt', Remittances:'send', Savings:'piggy-bank', Budgets:'chart-pie', Accounts:'landmark', Recurring:'repeat', Categories:'tags', Settings:'settings'};
 let data, period, page = 'Dashboard', editing, charts = [], search = '', accountFilter = '', categoryFilter = '';
@@ -220,7 +224,7 @@ function dashboard(s) {
     planRow('Savings target',target ? money(Math.max(0,target-s.deposited))+' left' : '—',target ? money(s.deposited)+' of '+money(target) : 'No target set',target ? s.deposited/target : null,button(target ? 'View goals' : 'Set target',target ? 'navigate' : 'settings','','',target ? 'Savings' : ''));
   return `<div class="overview">
     <section class="panel balance-hero">
-      <div><span class="eyebrow"><i data-lucide="landmark"></i> Saudi Arabia · ${data.settings.currency} ledger</span>
+      <div>
         <h2>Available to spend</h2><strong class="balance-value">${money(s.available)}</strong></div>
       <div class="balance-secondary"><div><small>Total account balance</small><strong>${money(s.total)}</strong></div>
       <div><small>Period</small><strong>${months[period.month-1]} ${period.year}</strong></div></div>
@@ -253,14 +257,17 @@ function expenseBreakdown(items, expense) {
 
 function remittances(s) {
   const records = remittanceRecords(s.current);
+  const {sendingCountry,receivingCountry} = data.settings;
+  const source = data.countryCurrencies[sendingCountry], payout = data.countryCurrencies[receivingCountry];
   return `<div class="dashboard-panels">
-    <section class="panel"><div class="panel-title"><h2>Sent this month</h2><div class="country-flow">Saudi Arabia <i data-lucide="arrow-right"></i> Bangladesh</div></div>
+    <section class="panel"><div class="panel-title"><h2>Sent this month</h2></div>
       <strong class="estimate-result">${records.length ? money(sum(records,'Expense')) : '—'}</strong>
       <p class="muted">${records.length ? records.length+' recorded '+(records.length === 1 ? 'transfer' : 'transfers') : 'No recorded transfers'}</p></section>
     <section class="panel"><div class="panel-title"><h2>Remittance estimate</h2></div>
-      <div class="fields"><label>Amount sent (SAR)<input id="remit-amount" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
-      <label>Payout currency<select id="remit-currency" aria-label="Payout currency">${options(currencyOptions(data.currencies.filter(code => code !== 'SAR')),'BDT')}</select></label>
-      <label>Provider rate <span id="remit-rate-unit">BDT per SAR</span><input id="remit-rate" type="number" min="0.00000001" step="any" inputmode="decimal"></label></div>
+      <p class="country-flow">${escape(countryNames.of(sendingCountry))} <span aria-hidden="true"><i data-lucide="arrow-right"></i></span><span class="sr-only">to</span> ${escape(countryNames.of(receivingCountry))}</p>
+      <div class="fields"><label>Amount sent (${source})<input id="remit-amount" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
+      <label>Payout currency<select id="remit-currency" aria-label="Payout currency">${options(currencyOptions(data.currencies),payout)}</select></label>
+      <label>Provider rate <span id="remit-rate-unit">${payout} per ${source}</span><input id="remit-rate" type="number" min="0.00000001" step="any" inputmode="decimal"></label></div>
       <output class="estimate-result" id="remit-estimate" for="remit-amount remit-currency remit-rate" aria-live="polite">—</output>
       <p class="muted">Estimated amount before fees</p></section></div>
     ${heading('Remittance history')}${transactionTable(records)}`;
@@ -366,7 +373,7 @@ function render() {
       break;
     case 'Settings':
       actions = button('Edit settings','settings','settings','primary');
-      body = table(['Setting','Value'],[['User name',escape(data.settings.name || '—')],['Base currency',escape(data.settings.currency)],['Timezone',escape(data.settings.timezone)],['Theme',escape(data.settings.theme)],['Date format',escape(data.settings.format)],['Monthly savings target',money(data.settings.target)],['Financial year start',months[data.settings.yearStart-1]]]);
+      body = table(['Setting','Value'],[['User name',escape(data.settings.name || '—')],['Sending country',escape(countryNames.of(data.settings.sendingCountry))],['Receiving country',escape(countryNames.of(data.settings.receivingCountry))],['Base currency',escape(data.settings.currency)],['Timezone',escape(data.settings.timezone)],['Theme',escape(data.settings.theme)],['Date format',escape(data.settings.format)],['Monthly savings target',money(data.settings.target)],['Financial year start',months[data.settings.yearStart-1]]]);
   }
   $('header-actions').innerHTML = actions;
   $('content').innerHTML = (hasPeriod ? periodControls() : '') + body;
@@ -439,6 +446,8 @@ function renderFields(key,item) {
     }
     case 'settings':
       html = field('name','User name',item.name,'text','maxlength="120"') +
+        select('sendingCountry','Sending country',countryOptions(),item.sendingCountry) +
+        select('receivingCountry','Receiving country',countryOptions(),item.receivingCountry) +
         select('currency','Base currency',currencyOptions(data.currencies),item.currency) +
         select('theme','Theme',['Light','Dark','System'],item.theme) +
         select('format','Date format',['DD/MM/YYYY','MM/DD/YYYY','YYYY-MM-DD'],item.format) +
@@ -473,7 +482,7 @@ document.addEventListener('input',event => {
 document.addEventListener('change',event => {
   const {id,name,value} = event.target;
   if (id === 'remit-currency') {
-    $('remit-rate-unit').textContent = value+' per SAR';
+    $('remit-rate-unit').textContent = value+' per '+data.countryCurrencies[data.settings.sendingCountry];
     $('remit-rate').value = '';
     $('remit-estimate').textContent = '—';
   }
@@ -532,7 +541,7 @@ document.addEventListener('click',async event => {
   if (action === 'salary' || action === 'remit') {
     const category = action === 'salary' ? salaryCategory() : remittanceCategory();
     if (category?.status !== 'Active') return status('Enable the '+(action === 'salary' ? 'Monthly Salary' : 'Money Sent to Bangladesh')+' category in Categories.',true);
-    return editor('transactions',{type:category.type,category:category.id,currency:action === 'remit' ? 'SAR' : data.settings.currency});
+    return editor('transactions',{type:category.type,category:category.id,currency:action === 'remit' ? data.countryCurrencies[data.settings.sendingCountry] : data.settings.currency});
   }
   const transactionTypes = {income:'Income',expense:'Expense',deposit:'Savings Deposit',withdraw:'Savings Withdrawal',transfer:'Account Transfer'};
   if (transactionTypes[action]) return editor('transactions',{type:transactionTypes[action],goal:id});
