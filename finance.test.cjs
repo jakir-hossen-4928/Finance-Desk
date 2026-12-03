@@ -1,0 +1,164 @@
+﻿const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const sheets = new Map();
+const properties = new Map();
+const book = {
+  getId: () => 'test-sheet',
+  getSheetByName: name => sheets.get(name),
+  setSpreadsheetTimeZone: timezone => { book.timezone = timezone; },
+  insertSheet(name) {
+    const rows = [];
+    const sheet = {
+      rows,
+      getLastRow: () => rows.length,
+      getMaxRows: () => 1000,
+      setFrozenRows() {},
+      setColumnWidths() {},
+      deleteRow(row) { rows.splice(row - 1, 1); },
+      getRange(row, column, height, width) {
+        return {
+          getValues: () => Array.from({length: height}, (_, y) =>
+            Array.from({length: width}, (_, x) => rows[row - 1 + y]?.[column - 1 + x] ?? '')),
+          setValues(values) {
+            values.forEach((cells, y) => {
+              const target = rows[row - 1 + y] ||= [];
+              cells.forEach((value, x) => { target[column - 1 + x] = value; });
+            });
+            return this;
+          },
+          setBackground() { return this; },
+          setFontColor() { return this; },
+          setFontWeight() { return this; },
+          setNumberFormat() {},
+          setDataValidation() {},
+        };
+      },
+    };
+    sheets.set(name, sheet);
+    return sheet;
+  },
+};
+let uuid = 0;
+const context = vm.createContext({
+  console,
+  SpreadsheetApp: {
+    getActiveSpreadsheet: () => book, openById: () => book, flush() {},
+    newDataValidation: () => ({
+      requireValueInList() { return this; }, setAllowInvalid() { return this; }, build() {},
+    }),
+  },
+  PropertiesService: {getScriptProperties: () => ({
+    getProperty: key => properties.get(key), setProperty: (key,value) => properties.set(key,value),
+  })},
+  LockService: {getScriptLock: () => ({waitLock() {}, releaseLock() {}})},
+  Utilities: {getUuid: () => 'uuid-' + ++uuid, formatDate: () => '2026-12-03T10:00:00'},
+});
+const read = name => fs.readFileSync(path.join(__dirname,name),'utf8').replace(/^\uFEFF/,'');
+vm.runInContext(read('Code.gs'),context);
+const {setupDatabase, saveFinance, getFinance, deleteFinance, runRecurring, nextDue_} = context;
+setupDatabase();
+assert.equal(sheets.size,7);
+assert.equal(book.timezone,'Asia/Riyadh');
+assert.equal(getFinance().accounts.length,4);
+assert.equal(getFinance().categories.length,26);
+assert.equal(getFinance().settings.theme,'Light');
+assert.throws(() => saveFinance('transactions',{type:'Income', currency:'SAR', amount:10,date:'2026-02-30'}),/valid date/);
+saveFinance('categories',{id:'expense-0', name:'Housing',type:'Expense',status:'Active'});
+setupDatabase();
+assert.equal(getFinance().categories.length,26);
+assert.equal(getFinance().categories.find(c => c.id === 'expense-0').name,'Housing');
+
+const add = transaction => saveFinance('transactions',{date:'2026-12-01',currency:'SAR',...transaction});
+add({type:'Income',category:'income-0',amount:1000,destination:'account-0'});
+const expense = add({type:'Expense',category:'expense-0',amount:50,currency:'USD',rate:3.75,source:'account-0'});
+assert.equal(getFinance().transactions.find(t => t.id === expense).base,187.5);
+const goal = saveFinance('goals',{name:'Emergency Fund',target:100,initial:0});
+const deposit = add({type:'Savings Deposit',amount:120,source:'account-0',destination:'account-3',goal});
+assert.equal(getFinance().goals[0].status,'Completed');
+const withdrawal = add({type:'Savings Withdrawal',amount:35,source:'account-3',destination:'account-0',goal});
+assert.equal(getFinance().goals[0].status,'Active');
+assert.equal(getFinance().goals[0].saved,85);
+assert.throws(() => deleteFinance('transactions',deposit),/overdraw/);
+assert.throws(() => add({type:'Savings Withdrawal',date:'2026-11-30',amount:1,source:'account-3',destination:'account-0',goal}),/overdraw/);
+deleteFinance('transactions',withdrawal);
+assert.equal(getFinance().goals[0].status,'Completed');
+const budget = {month:12,year:2026,category:'expense-0',amount:250};
+saveFinance('budgets',budget);
+assert.throws(() => saveFinance('budgets',budget),/already exists/);
+assert.equal(nextDue_('2024-01-31','Monthly'),'2024-02-29');
+assert.equal(nextDue_('2024-02-29','Yearly'),'2025-02-28');
+const recurring = saveFinance('recurring',{date:'2026-12-01',type:'Expense',category:'expense-1',account:'account-0',amount:25,frequency:'Weekly',status:'Active'});
+assert.equal(runRecurring().count,1);
+sheets.get('Recurring Transactions').rows[1][6] = '2026-12-01';
+assert.equal(runRecurring().count,0);
+assert.equal(getFinance().transactions.filter(t => t.id === recurring+'-2026-12-01').length,1);
+setupDatabase();
+assert.equal(getFinance().transactions.length,4);
+
+const html = read('Index.html');
+const client = html.split('<script>').at(-1).split('</script>')[0];
+const clientContext = vm.createContext({fixture:getFinance()});
+vm.runInContext(client.slice(0,client.indexOf("document.addEventListener('input'")) + `
+  data = fixture;
+  period = {month:12,year:2026};
+  result = summary();
+`,clientContext);
+const result = clientContext.result;
+assert.equal(result.income,1000);
+assert.equal(result.expense,212.5);
+assert.equal(result.available,667.5);
+assert.equal(result.total,787.5);
+assert.equal(result.deposited,120);
+assert.equal(result.budgetRemaining,62.5);
+assert.equal(result.incomeGrowth,null);
+add({type:'Expense',category:'expense-11',amount:200,source:'account-0'});
+add({date:'2026-11-30',type:'Income',category:'income-0',amount:800,destination:'account-0'});
+add({type:'Expense',category:'expense-0',amount:75,source:'account-0'});
+clientContext.fixture = getFinance();
+vm.runInContext(`
+  data = fixture;
+  result = summary();
+  remittanceTotal = sum(remittanceRecords(result.current),'Expense');
+  firstFiscalMonth = fiscalSeries()[0].label;
+`,clientContext);
+assert.equal(clientContext.remittanceTotal,200);
+assert.equal(clientContext.result.expense,487.5);
+assert.equal(clientContext.result.budgetRemaining,-12.5);
+assert.equal(clientContext.result.incomeGrowth,0.25);
+assert.equal(clientContext.firstFiscalMonth,'Jan 2026');
+for (const [currency, amount, rate, expected] of [
+  ['PHP',1000,0.064,64], ['IDR',100000,0.00023,23], ['PKR',2500,0.0134,33.5],
+]) {
+  assert.ok(getFinance().currencies.includes(currency));
+  const id = add({type:'Expense',category:'expense-1',currency,amount,rate,source:'account-0'});
+  assert.equal(getFinance().transactions.find(t => t.id === id).base,expected);
+  deleteFinance('transactions',id);
+}
+new vm.Script(client);
+assert.equal(JSON.parse(read('appsscript.json')).webapp.access,'MYSELF');
+console.log('Finance assertions passed.');
+
+if (process.argv.includes('--serve')) {
+  const google = 'window.google = {script:{run:{withSuccessHandler(success) { return {withFailureHandler(failure) { return new Proxy({}, {get: (_,method) => async (...args) => { try { const response = await fetch("/rpc",{method:"POST",body:JSON.stringify({method,args})}); const result = await response.json(); if (!response.ok) throw new Error(result.error); success(result.value); } catch(error) { failure(error); } }}); }}; }}}};';
+  require('node:http').createServer(async (request,response) => {
+    if (request.url === '/rpc' && request.method === 'POST') {
+      try {
+        const chunks = [];
+        for await (const chunk of request) chunks.push(chunk);
+        const {method,args} = JSON.parse(Buffer.concat(chunks));
+        const routes = {getFinance,saveFinance,deleteFinance,runRecurring};
+        if (!Object.hasOwn(routes,method)) throw new Error('Unknown method.');
+        response.end(JSON.stringify({value:routes[method](...args)}));
+      } catch (error) {
+        response.statusCode = 400;
+        response.end(JSON.stringify({error:error.message}));
+      }
+      return;
+    }
+    response.setHeader('Content-Type','text/html; charset=utf-8');
+    response.end(html.replace('<head>','<head><script>'+google+'</script>'));
+  }).listen(8743,'127.0.0.1', () => console.log('Mock app at http://127.0.0.1:8743'));
+}
