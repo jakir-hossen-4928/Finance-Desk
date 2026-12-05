@@ -1,12 +1,14 @@
-﻿const SCHEMA = {
-  transactions: ['Transactions', 'Transaction ID|Date|Transaction Type|Category|Amount|Currency|Exchange Rate to Base Currency|Amount in Base Currency|Source Account|Destination Account|Description|Payment Method|Savings Goal ID|Created At|Updated At', 'id date type category amount currency rate base source destination description payment goal created updated'],
+const SCHEMA = {
+  transactions: ['Transactions', 'Transaction ID|Date|Transaction Type|Category|Amount|Currency|Exchange Rate to Base Currency|Amount in Base Currency|Source Account|Destination Account|Description|Payment Method|Savings Goal ID|Created At|Updated At|Loan ID|Amount Credited to Loan', 'id date type category amount currency rate base source destination description payment goal created updated loan loanCredit'],
   accounts: ['Accounts', 'Account ID|Account Name|Account Type|Currency|Opening Balance|Status|Created At', 'id name type currency opening status created'],
   categories: ['Categories', 'Category ID|Category Name|Transaction Type|Icon|Color|Status', 'id name type icon color status'],
   budgets: ['Monthly Budgets', 'Budget ID|Month|Year|Category|Budget Amount|Notes', 'id month year category amount notes'],
   goals: ['Savings Goals', 'Goal ID|Goal Name|Target Amount|Initial Saved Amount|Target Date|Description|Status|Created At', 'id name target initial date description status created'],
   recurring: ['Recurring Transactions', 'Recurring ID|Transaction Type|Category|Amount|Account|Frequency|Next Due Date|Description|Status', 'id type category amount account frequency date description status'],
-  settings: ['Settings', 'User Name|Base Currency|Timezone|Theme|Date Format|Monthly Savings Target|Financial Year Start|Sending Country|Receiving Country', 'name currency timezone theme format target yearStart sendingCountry receivingCountry'],
+  loans: ['Loans', 'Loan ID|Lender|Opening Balance|Monthly Installment|Tracking Start|Original Currency', 'id name opening monthly date currency'],
+  settings: ['Settings', 'User Name|Base Currency|Timezone|Theme|Date Format|Monthly Savings Target|Financial Year Start|Sending Country|Receiving Country|Loan Opening Balance|Loan Monthly Payment|Loan Tracking Start', 'name currency timezone theme format target yearStart sendingCountry receivingCountry loanOpening loanMonthly loanStart'],
 };
+const LEGACY_LOAN = 'legacy-loan';
 const TZ = 'Asia/Riyadh';
 const CURRENCIES = ['SAR', 'BDT', 'PHP', 'IDR', 'PKR', 'INR', 'NPR', 'LKR', 'EGP', 'SDG', 'ETB', 'KES', 'UGX', 'USD'];
 const COUNTRY_CURRENCIES = {
@@ -21,7 +23,7 @@ const THEMES = ['Light', 'Dark', 'System'];
 const FORMATS = ['DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'];
 const DEFAULT_CATEGORIES = {
   Income: 'Monthly Salary|Freelancing|Business Income|Overtime|Bonus|Commission|Gifts|Other Income',
-  Expense: 'Room Rent|Food and Groceries|Restaurants|Transportation|Electricity|Water Bills|Internet|Mobile Recharge|Shopping|Healthcare|Family Support|Money Sent to Bangladesh|Subscriptions|Entertainment|Education|Travel|Electronics|Other Expenses',
+  Expense: 'Room Rent|Food and Groceries|Restaurants|Transportation|Electricity|Water Bills|Internet|Mobile Recharge|Shopping|Healthcare|Family Support|Money Sent to Bangladesh|Subscriptions|Entertainment|Education|Travel|Electronics|Other Expenses|Loan Repayment',
 };
 
 function doGet() {
@@ -40,12 +42,15 @@ function setupDatabase() {
       const sheet = book.getSheetByName(name) || book.insertSheet(name);
       if (sheet.getLastRow()) {
         const found = sheet.getRange(1, 1, 1, columns.length).getValues()[0];
-        const legacySettings = name === 'Settings' && columns.every((column, i) => found[i] === (i < 7 ? column : ''));
-        if (legacySettings) {
-          const added = sheet.getRange(1, 8, 1, 2);
-          const existingCells = sheet.getRange(1, 8, sheet.getLastRow(), 2).getValues();
-          if (existingCells.some(row => row.some(value => value !== ''))) throw new Error('Unexpected cells in Settings. Existing cells were preserved.');
-          added.setValues([columns.slice(7)]).setBackground('#12362f').setFontColor('#ffffff').setFontWeight('bold');
+        const priorWidths = name === 'Settings' ? [9, 7] : name === 'Transactions' ? [16, 15] : name === 'Loans' ? [5] : [];
+        const legacyWidth = priorWidths.find(width =>
+          columns.every((column, i) => found[i] === (i < width ? column : '')));
+        if (legacyWidth) {
+          const addedColumns = columns.slice(legacyWidth);
+          const existingCells = sheet.getRange(1, legacyWidth + 1, sheet.getLastRow(), addedColumns.length).getValues();
+          if (existingCells.some(row => row.some(value => value !== ''))) throw new Error('Unexpected cells in ' + name + '. Existing cells were preserved.');
+          sheet.getRange(1, legacyWidth + 1, 1, addedColumns.length).setValues([addedColumns])
+            .setBackground('#12362f').setFontColor('#ffffff').setFontWeight('bold');
         } else if (columns.some((column, i) => column !== found[i])) {
           throw new Error('Unexpected headers in ' + name + '. Existing cells were preserved.');
         }
@@ -60,6 +65,12 @@ function setupDatabase() {
       name: '', currency: 'SAR', timezone: TZ, theme: 'Light', format: FORMATS[0], target: 0, yearStart: 1,
     }, 2);
     const settings = read_(book, 'settings')[0];
+    if (settings.loanOpening > 0 && !read_(book, 'loans').some(loan => loan.id === LEGACY_LOAN)) {
+      write_(book, 'loans', {
+        id: LEGACY_LOAN, name: 'Existing loan', opening: settings.loanOpening,
+        monthly: settings.loanMonthly, date: settings.loanStart,
+      });
+    }
     if (!read_(book, 'accounts').length) {
       ['Cash', 'Bank Account', 'Digital Wallet', 'Savings Account'].forEach((name, i) =>
         write_(book, 'accounts', { id: 'account-' + i, name, type: ACCOUNT_TYPES[i], currency: settings.currency, opening: 0, status: 'Active', created: now_() }));
@@ -74,15 +85,15 @@ function setupDatabase() {
       });
     }
     for (const [key, columns] of Object.entries({
-      transactions: { 2: '@', 5: '0.00', 7: '0.########', 8: '0.00' },
-      accounts: { 5: '0.00' }, budgets: { 5: '0.00' },
-      goals: { 3: '0.00', 4: '0.00', 5: '@' }, recurring: { 4: '0.00', 7: '@' }, settings: { 6: '0.00' },
+      transactions: { 2: '@', 5: '0.00', 7: '0.########', 8: '0.00', 17: '0.00' },
+      accounts: { 5: '0.00' }, loans: { 3: '0.00', 4: '0.00', 5: '@' }, budgets: { 5: '0.00' },
+      goals: { 3: '0.00', 4: '0.00', 5: '@' }, recurring: { 4: '0.00', 7: '@' }, settings: { 6: '0.00', 10: '0.00', 11: '0.00', 12: '@' },
     })) {
       const sheet = sheet_(book, key);
       for (const [column, format] of Object.entries(columns)) sheet.getRange(2, Number(column), sheet.getMaxRows() - 1).setNumberFormat(format);
     }
     for (const [key, column, values] of [
-      ['transactions', 3, TYPES], ['transactions', 6, CURRENCIES], ['accounts', 3, ACCOUNT_TYPES],
+      ['loans', 6, CURRENCIES], ['transactions', 3, TYPES], ['transactions', 6, CURRENCIES], ['accounts', 3, ACCOUNT_TYPES],
       ['accounts', 4, CURRENCIES], ['accounts', 6, STATUSES], ['categories', 3, TYPES.slice(0, 2)],
       ['categories', 6, STATUSES], ['goals', 7, ['Active', 'Completed']], ['recurring', 2, TYPES.slice(0, 2)],
       ['recurring', 6, FREQUENCIES], ['recurring', 9, STATUSES], ['settings', 2, CURRENCIES],
@@ -115,7 +126,10 @@ function locked_(action) {
 }
 
 function sheet_(book, key) {
-  return book.getSheetByName(SCHEMA[key][0]);
+  const name = SCHEMA[key][0];
+  const sheet = book.getSheetByName(name);
+  if (!sheet) throw new Error('Missing sheet "' + name + '". Run setupDatabase from the bound Apps Script editor and retry.');
+  return sheet;
 }
 
 function read_(book, key) {
@@ -128,7 +142,7 @@ function read_(book, key) {
     fields.forEach((field, i) => {
       const value = cells[i];
       item[field] = value instanceof Date
-        ? Utilities.formatDate(value, TZ, field === 'date' ? 'yyyy-MM-dd' : "yyyy-MM-dd'T'HH:mm:ss")
+        ? Utilities.formatDate(value, TZ, ['date', 'loanStart'].includes(field) ? 'yyyy-MM-dd' : "yyyy-MM-dd'T'HH:mm:ss")
         : value;
     });
     return item;
@@ -184,6 +198,7 @@ function state_(book) {
   data.settings = data.settings[0];
   data.settings.sendingCountry = Object.hasOwn(COUNTRY_CURRENCIES, data.settings.sendingCountry) ? data.settings.sendingCountry : 'SA';
   data.settings.receivingCountry = Object.hasOwn(COUNTRY_CURRENCIES, data.settings.receivingCountry) ? data.settings.receivingCountry : 'BD';
+  data.loans.forEach(loan => { loan.currency = loan.currency || data.settings.currency; });
   return data;
 }
 function account_(data, id, existing) {
@@ -239,6 +254,11 @@ function syncGoals_(book, goals, transactions) {
   }
 }
 
+function isLoanCategory_(category) {
+  return category.type === 'Expense' &&
+    (category.id === 'expense-18' || category.name.toLowerCase() === 'loan repayment');
+}
+
 function transaction_(input, previous, data) {
   const [income, expense, deposit, withdrawal] = TYPES;
   const type = option_(input.type, TYPES);
@@ -257,7 +277,13 @@ function transaction_(input, previous, data) {
   }
   const goal = type === deposit || type === withdrawal ? data.goals.find(g => g.id === input.goal) : null;
   if ((type === deposit || type === withdrawal) && !goal) throw new Error('Choose a savings goal.');
+  const loan = data.loans.find(item => item.id === input.loan);
+  if (input.loan && (!loan || type !== expense || date < loan.date ||
+      !data.categories.some(c => c.id === input.category && isLoanCategory_(c)))) {
+    throw new Error('Choose a valid loan and a repayment date on or after its tracking start.');
+  }
   return {
+    loan: loan?.id || '', loanCredit: loan ? (currency === loan.currency ? amount : money_(input.loanCredit, 0.01)) : '',
     type, currency, rate, amount, base, date, source: source?.id || '', destination: destination?.id || '',
     category: type === income || type === expense ? category_(data, input.category, type, previous?.category) : '',
     goal: goal?.id || '', description: text_(input.description, 1000), payment: text_(input.payment),
@@ -312,6 +338,21 @@ function saveFinance(key, input) {
         if (previous && item.type !== previous.type) throw new Error('Create a new category to use another transaction type.');
         if (data.categories.some(c => c.id !== id && c.type === item.type && c.name.toLowerCase() === item.name.toLowerCase())) throw new Error('This category already exists.');
         break;
+      case 'loans':
+        item = {
+          name: required_(input.name), opening: money_(input.opening, 0.01),
+          currency: option_(input.currency ?? previous?.currency ?? data.settings.currency, CURRENCIES),
+          monthly: money_(input.monthly === '' ? 0 : (input.monthly ?? previous?.monthly ?? 0)), date: date_(input.date),
+        };
+        if (previous && item.currency !== previous.currency && transactions.some(t =>
+          t.loan === id || (id === LEGACY_LOAN && !t.loan && t.date >= previous.date &&
+            data.categories.some(c => c.id === t.category && isLoanCategory_(c))))) {
+          throw new Error('The loan currency cannot change after repayments are recorded.');
+        }
+        if (transactions.some(t => t.loan === id && t.date < item.date)) {
+          throw new Error('The loan date must be on or before the first linked repayment.');
+        }
+        break;
       case 'recurring':
         item = {
           type: option_(input.type, TYPES.slice(0, 2)), amount: money_(input.amount, 0.01),
@@ -326,11 +367,20 @@ function saveFinance(key, input) {
           theme: option_(input.theme, THEMES), format: option_(input.format, FORMATS),
           target: money_(input.target || 0), yearStart: integer_(input.yearStart, 1, 12),
           sendingCountry: option_(input.sendingCountry ?? previous.sendingCountry, Object.keys(COUNTRY_CURRENCIES)),
+          loanOpening: money_((input.loanOpening ?? previous.loanOpening) || 0),
+          loanMonthly: money_((input.loanMonthly ?? previous.loanMonthly) || 0),
+          loanStart: '',
           receivingCountry: option_(input.receivingCountry ?? previous.receivingCountry, Object.keys(COUNTRY_CURRENCIES)),
         };
+        if (item.loanOpening) {
+          if (!item.loanMonthly) throw new Error('Enter a positive monthly loan payment.');
+          item.loanStart = date_(input.loanStart ?? previous.loanStart);
+        } else if (item.loanMonthly) {
+          throw new Error('Enter the loan opening balance.');
+        }
         if (item.currency !== previous.currency) {
-          if (transactions.length || data.budgets.length || data.goals.length || data.recurring.length ||
-              data.accounts.some(a => a.opening !== 0) || previous.target !== 0) throw new Error('Base currency can be changed before entering monetary data.');
+          if (transactions.length || data.budgets.length || data.goals.length || data.recurring.length || data.loans.length ||
+              data.accounts.some(a => a.opening !== 0) || previous.target !== 0 || previous.loanOpening > 0) throw new Error('Base currency can be changed before entering monetary data.');
           data.accounts.forEach(a => write_(book, 'accounts', { ...a, currency: item.currency }, a.row));
         }
     }

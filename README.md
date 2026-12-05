@@ -1,6 +1,6 @@
 ﻿# Finance Desk
 
-A personal finance dashboard for salary, expenses, savings, budgets, and remittances. Each person installs their own copy in Google Apps Script and stores their records in a private Google Sheet they own.
+A personal finance dashboard for salary, extra income, loan repayments, expenses, savings, budgets, and remittances. Each person installs their own copy in Google Apps Script and stores their records in a private Google Sheet they own.
 
 [Set up your Google Sheet](#set-up-your-google-sheet) · [Record your first transaction](#record-your-first-transaction) · [Try the local preview](#local-preview)
 
@@ -23,7 +23,7 @@ You need a Google account with access to Google Sheets and Apps Script. The Goog
 1. **Create a blank, private Google Sheet.** Open **Extensions → Apps Script** from that sheet. This creates a script attached to the spreadsheet. [Google’s guide to bound scripts](https://developers.google.com/apps-script/guides/bound)
 2. **Add the source files.** Replace the contents of the editor’s **Code.gs** with [Code.gs](Code.gs). Click **+ → HTML**, name the new file **Index**, and replace its contents with [Index.html](Index.html).
 3. **Add the manifest.** Open **Project Settings** and enable **Show “appsscript.json” manifest file in editor**. Return to **Editor**, replace the manifest contents with [appsscript.json](appsscript.json), and save the project. [Google’s manifest documentation](https://developers.google.com/apps-script/concepts/manifests)
-4. **Initialize the spreadsheet.** In the function menu, select **setupDatabase** and click **Run**. Approve access with the Google account that owns the sheet. Return to Sheets and confirm these seven tabs appear: **Transactions**, **Accounts**, **Categories**, **Monthly Budgets**, **Savings Goals**, **Recurring Transactions**, and **Settings**. Setup adds headers, default accounts and categories, and validation. It preserves existing records and stops if a required tab has incompatible headers.
+4. **Initialize the spreadsheet.** In the function menu, select **setupDatabase** and click **Run**. Approve access with the Google account that owns the sheet. Return to Sheets and confirm these eight tabs appear: **Transactions**, **Accounts**, **Categories**, **Monthly Budgets**, **Savings Goals**, **Recurring Transactions**, **Loans**, and **Settings**. Setup adds headers, default accounts and categories, and validation. It preserves existing records and stops if a required tab has incompatible headers.
 5. **Deploy the web app.** Open **Deploy → New deployment**, choose **Web app**, set **Execute as** to **Me** and **Who has access** to **Only myself**, then click **Deploy**. Copy the web app URL ending in `/exec` and open it while signed in to the same account. Keep the source spreadsheet private. [Google’s web app deployment guide](https://developers.google.com/apps-script/guides/web)
 
 ## Record your first transaction
@@ -38,6 +38,15 @@ Account balances and budgets use the base currency. For an entry in a different 
 ### Remittance countries
 
 When upgrading an existing installation, run **setupDatabase** again after replacing the project files. It adds the country columns to the existing Settings tab. The default route is Saudi Arabia to Bangladesh. Select **Edit settings** to change the sending and receiving countries. The picker covers the countries whose currencies the ledger supports. The route sets the currencies for new remittance entries and estimates. Existing transfers remain in the ledger under their recorded currencies.
+
+### Monthly salary, extra income, and loan repayments
+
+- Go to **Income ? Set monthly salary**. Set your fixed salary, receiving account, and next payday. The rule creates income entries when you post due transactions or when your daily trigger runs. Use **Add income** for overtime, freelance work, or other irregular income. Use **Log salary** for manual entries if you are not using a salary rule for that payday.
+- Go to **Loan ? Add loan**. Enter who you borrowed from, the amount, the original currency, and the date you borrowed it. Leave the monthly installment blank if you pay different amounts each month.
+- After each payment, choose **Log repayment** next to the lender and enter the actual payment date. Select any month to see the amount paid to each lender and expand the payment details. The current balance includes all repayments recorded through today.
+- If you previously started tracking with a reduced balance, keep that balance and its original tracking date when editing your existing record. Payments made before that date are already reflected in the recorded amount.
+
+For a BDT loan paid in SAR, enter the amount paid in SAR and the BDT amount actually credited by the lender. The app deducts the SAR payment from your account and the BDT credit from your loan balance. Existing loans keep the ledger currency they were tracked in. When upgrading from the single-loan version, setup brings the existing balance and repayment history into a loan labeled **Existing loan**. Edit that loan to add the lender name. The monthly figure covers that month's installment and does not roll missed installments into the next month. Interest and fees are not accrued automatically.
 
 ### Recurring entries
 

@@ -16,7 +16,7 @@ main{padding:28px clamp(16px,4vw,56px) 46px;max-width:1600px;width:100%;margin-i
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--ink)}.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}.btn:hover{background:var(--hover)}.primary:hover{background:light-dark(#095342,#1d4ed8)}.danger{color:var(--warn)}label{display:grid;gap:4px;color:var(--muted);font-size:13px;font-weight:600}input,select,textarea{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}textarea{resize:vertical}
 .metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin-bottom:16px}.panel,.metric{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;min-width:0}.metric{display:grid;gap:7px}.metric small{font-weight:600}.metric strong{font-size:clamp(17px,2vw,25px);letter-spacing:-.035em;overflow-wrap:anywhere}.metric:first-child{background:var(--soft)}.section-title{margin:22px 0 10px}.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.chart{height:230px;margin-top:12px}.table-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 13px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px;background:light-dark(#edf4f1,var(--surface))}tr:last-child td{border-bottom:0}td:last-child .actions{flex-wrap:nowrap}.empty{padding:18px}.goal-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.goal-grid p,.goal-grid progress{margin:6px 0}progress{width:100%;accent-color:var(--accent)}.pill{background:var(--soft);color:var(--ink);border-radius:12px;padding:2px 8px;font-size:12px}
 dialog{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(94vw,550px);max-height:90vh}dialog::backdrop{background:var(--backdrop)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}.wide{grid-column:1/-1}#form-error{color:var(--warn);margin:6px 0}
-@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}aside{padding:12px 16px}aside strong{margin:0 0 8px}nav{display:flex;overflow:auto;padding:3px}main{padding-top:20px}.metric{padding:12px}}
+
 @media(max-width:380px){.fields{grid-template-columns:1fr}}
 /* Native month and year controls match the ledger's calendar-period model. */
 body{font-variant-numeric:tabular-nums}
@@ -60,18 +60,60 @@ input,select,textarea{border-color:light-dark(#788e85,#8190a5);caret-color:var(-
 .table-wrap{min-width:0}td{overflow-wrap:anywhere;max-width:32ch}
 @media(min-width:1800px){.dashboard-panels{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.overview{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.dashboard-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.chart{height:280px}}
 @media(max-width:1120px){.layout{grid-template-columns:174px minmax(0,1fr)}.dashboard-panels{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:relative;min-height:auto;max-height:none;overflow:visible;border-inline-end:0;border-bottom:1px solid var(--line);padding:12px 16px}.brand-row{margin:0}#menu-toggle{display:inline-flex}nav{display:none;overflow:visible;padding:0;margin-top:10px}aside[data-open] nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}nav button{min-width:0;justify-content:center;flex-direction:column;align-items:center;padding:8px 3px;text-align:center;white-space:normal;gap:4px;font-size:13px}main{padding-top:18px}}
+#mobile-bar{display:none}
+#mobile-menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(84vw,320px);height:100%;max-height:none;border:0;border-radius:0;padding:16px;overscroll-behavior:contain}
+#mobile-menu .brand-row{margin-bottom:16px}
+body:has(#mobile-menu[open]){overflow:hidden}
+@keyframes menu-slide{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:no-preference){#mobile-menu[open]{animation:menu-slide .2s ease-out}}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);align-content:start}
+  #sidebar{display:none}
+  #mobile-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+  #menu-toggle{display:inline-flex}
+  main{padding-top:18px}
+}
+
 @media(max-width:640px){.overview,.dashboard-panels{grid-template-columns:minmax(0,1fr)}.panel{padding:13px}.balance-hero{padding:18px}.overview,.dashboard-panels{gap:10px;margin-bottom:10px}.metric{padding:11px}.chart{height:205px}.toolbar{gap:8px}.toolbar label{min-width:0}.toolbar input[type=search]{min-width:0}.btn{min-height:40px}.table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block}.table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.table-wrap tr{padding:6px 9px;border-bottom:1px solid var(--line)}.table-wrap tr:last-child{border-bottom:0}.table-wrap td{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);align-items:start;gap:7px;border:0;max-width:none;padding:4px 2px}.table-wrap td::before{content:attr(data-label);grid-column:1;grid-row:1;color:var(--muted);font-size:12px;font-weight:600}.table-wrap td > .cell-value{grid-column:2;min-width:0}.table-wrap td .actions{flex-wrap:wrap}.table-wrap td .btn{min-height:36px}}
 @media(max-width:360px){.period-toolbar label{display:grid;gap:2px}.period-toolbar label:first-child{flex:1}.period-toolbar label select{width:100%}.rank-facts{flex-wrap:wrap}}
+
+.loan-overview{margin-bottom:18px}
+.loan-overview .loan-period{background:var(--soft);border-radius:13px 13px 0 0}
+.loan-total{padding:16px 20px}
+.loan-total+.loan-total{border-top:1px solid var(--line)}
+.loan-total h3{margin-bottom:10px}
+.loan-total .loan-figures{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));margin-bottom:10px}
+.loan-total progress{display:block;height:8px;margin-top:6px}
+.loan-ledger{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.loan-period{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.loan-entry{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;align-items:start;gap:16px 24px}
+.loan-entry+.loan-entry{border-top:1px solid var(--line)}
+.loan-entry h3,.loan-figures dd{overflow-wrap:anywhere}
+.loan-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;font-variant-numeric:tabular-nums}
+.loan-figures dt{color:var(--muted);font-size:12px;margin-bottom:4px}
+.loan-figures dd{margin:0;font-weight:600}
+.loan-figures .loan-balance dd{font-size:18px;color:var(--accent);line-height:1.25}
+.loan-actions{display:flex;flex-wrap:wrap;gap:8px}
+.loan-actions .btn,.loan-history summary{min-height:44px}
+.loan-history{grid-column:1/-1;min-width:0}
+.loan-history summary{width:fit-content;max-width:100%;padding:11px 4px;cursor:pointer;color:var(--accent);font-weight:600}
+.loan-history[open] summary{margin-bottom:8px}
+.loan-history summary:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1200px){.loan-entry{grid-template-columns:minmax(0,1fr) auto}.loan-figures{grid-column:1/-1;grid-row:2}}
+@media(max-width:520px){.loan-entry{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}.loan-period{padding:14px 16px}.loan-figures{grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.loan-figures .loan-balance{grid-column:1/-1}.loan-actions{flex-direction:row}.loan-actions .primary{flex:1}}
 </style>
 </head>
 <body>
 <div class="layout">
-<aside id="sidebar"><div class="brand-row"><strong>Finance Desk</strong><button class="btn" type="button" id="menu-toggle" aria-controls="nav" aria-expanded="false"><i data-lucide="menu"></i> Menu</button></div><nav id="nav" aria-label="Finance sections"></nav></aside>
+<div id="mobile-bar"><strong>Finance Desk</strong><button class="btn" type="button" id="menu-toggle" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false"><i data-lucide="menu"></i> Menu</button></div>
+<aside id="sidebar"><div class="brand-row"><strong>Finance Desk</strong></div><nav id="nav" aria-label="Finance sections"></nav></aside>
 <main><header><div><h1 id="title">Dashboard</h1><p class="muted" id="subtitle"></p></div><div class="actions" id="header-actions"></div></header>
 <p id="status" role="status" aria-live="polite">Loading finance data…</p>
 <div id="content"></div></main>
 </div>
+<dialog id="mobile-menu" aria-labelledby="mobile-menu-title">
+<div class="brand-row"><strong id="mobile-menu-title">Finance Desk</strong><button type="button" class="btn" id="menu-close">Close</button></div>
+</dialog>
 <dialog id="editor" aria-labelledby="editor-title"><form id="edit-form"><h2 id="editor-title"></h2>
 <div id="fields" class="fields"></div><p id="form-error" role="alert"></p>
 <div class="actions"><button type="submit" class="btn primary" id="save">Save</button><button type="button" class="btn" id="cancel">Cancel</button></div></form></dialog>
@@ -86,7 +128,7 @@ const countryNames = new Intl.DisplayNames(['en'],{type:'region'});
 const countryOptions = () => Object.keys(data.countryCurrencies).map(code => [code,countryNames.of(code)])
   .sort((a,b) => a[1].localeCompare(b[1]));
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const sections = {Dashboard:'layout-dashboard', Income:'arrow-down-left', Expenses:'receipt', Remittances:'send', Savings:'piggy-bank', Budgets:'chart-pie', Accounts:'landmark', Recurring:'repeat', Categories:'tags', Settings:'settings'};
+const sections = {Dashboard:'layout-dashboard', Income:'arrow-down-left', Loan:'hand-coins', Expenses:'receipt', Remittances:'send', Savings:'piggy-bank', Budgets:'chart-pie', Accounts:'landmark', Recurring:'repeat', Categories:'tags', Settings:'settings'};
 let data, period, page = 'Dashboard', editing, charts = [], search = '', accountFilter = '', categoryFilter = '';
 const rpc = (method, ...args) => new Promise((resolve, reject) => {
   if (!window.google?.script?.run) return reject(new Error('Open the deployed Apps Script web app to connect to your Google Sheet.'));
@@ -147,18 +189,19 @@ function summary() {
   };
 }
 
-function transactionTable(items, editable = true) {
-  return table(['Date','Type','Category or goal','Accounts','Amount','Notes',...(editable ? ['Actions'] : [])],
+function transactionTable(items, editable = true, loan) {
+  return table(['Date','Type','Category or goal','Accounts','Amount',...(loan ? ['Credited to loan'] : []),'Notes',...(editable ? ['Actions'] : [])],
     [...items].sort((a,b) => b.date.localeCompare(a.date) || String(b.created).localeCompare(String(a.created))).map(t => [
       escape(displayedDate(t.date)),escape(t.type),escape(t.category ? label('categories',t.category) : label('goals',t.goal)),
       escape([t.source,t.destination].filter(Boolean).map(id => label('accounts',id)).join(' → ')),
       escape(money(t.amount,t.currency)) + (t.currency !== data.settings.currency ? `<br><small>${escape(money(t.base))}</small>` : ''),
+      ...(loan ? [escape(money(t.loanCredit || t.base,loan.currency))] : []),
       escape([t.description,t.payment].filter(Boolean).join(' · ')),...(editable ? [editButtons('transactions',t.id)] : []),
     ]));
 }
 function periodControls() {
   const years = new Set([Number(data.today.slice(0,4)),period.year]);
-  [...data.transactions,...data.budgets].forEach(item => years.add(item.year || Number(item.date.slice(0,4))));
+  [...data.transactions,...data.budgets,...data.loans].forEach(item => years.add(item.year || Number(item.date.slice(0,4))));
   const currentYear = Number(data.today.slice(0,4));
   for (let year = currentYear-10; year <= currentYear+5; year++) years.add(year);
   return `<div class="toolbar period-toolbar"><label>Month<select id="month">${options(months.map((m,i) => [i+1,m]),period.month)}</select></label><label>Year<select id="year">${options([...years].sort((a,b) => b-a),period.year)}</select></label></div>`;
@@ -185,6 +228,41 @@ function trackedCategory(id, name, type) {
   return data.categories.find(c => c.id === id && c.type === type) ||
     data.categories.find(c => c.name === name && c.type === type);
 }
+const loanCategory = () => trackedCategory('expense-18','Loan Repayment','Expense');
+function loanPayments(loan) {
+  return data.transactions.filter(t => t.type === 'Expense' && t.date >= loan.date && t.date <= data.today &&
+    (t.loan === loan.id || (loan.id === 'legacy-loan' && !t.loan && t.category === loanCategory()?.id)));
+}
+function loanSummary(loan) {
+  const month = monthKey(period.year,period.month);
+  const payments = loanPayments(loan);
+  const cents = value => Math.round(value * 100);
+  const credited = items => items.reduce((total,t) => total + cents(t.loanCredit || t.base),0);
+  const before = credited(payments.filter(t => t.date < month+'-01'));
+  const monthlyPayments = payments.filter(t => t.date.startsWith(month));
+  const paid = credited(monthlyPayments);
+  const due = month < loan.date.slice(0,7) ? 0 : Math.min(cents(loan.monthly), Math.max(0,cents(loan.opening)-before));
+  const totalPaid = credited(payments);
+  return {monthlyPayments, due:due/100, paid:paid/100, left:Math.max(0,due-paid)/100,
+    totalPaid:totalPaid/100, balance:Math.max(0,cents(loan.opening)-totalPaid)/100};
+}
+
+function loanTotals(summaries) {
+  const totals = new Map();
+  for (const {loan,balance,totalPaid,paid,left} of summaries) {
+    const total = totals.get(loan.currency) || {borrowed:0,balance:0,totalPaid:0,paid:0,left:0,count:0,settled:0};
+    total.borrowed += Math.round(loan.opening*100);
+    total.balance += Math.round(balance*100);
+    total.totalPaid += Math.round(totalPaid*100);
+    total.paid += Math.round(paid*100);
+    total.left += Math.round(left*100);
+    total.count++;
+    if (balance === 0) total.settled++;
+    totals.set(loan.currency,total);
+  }
+  return totals;
+}
+
 const salaryCategory = () => trackedCategory('income-0','Monthly Salary','Income');
 const remittanceCategory = () => trackedCategory('expense-11','Money Sent to Bangladesh','Expense');
 const remittanceRecords = items => items.filter(t => t.type === 'Expense' && t.category === remittanceCategory()?.id);
@@ -331,16 +409,68 @@ function render() {
   $('subtitle').textContent = page === 'Dashboard' && data.settings.name ? 'Welcome, '+data.settings.name : '';
   let body, actions;
   const s = summary();
-  const hasPeriod = ['Dashboard','Income','Expenses','Remittances','Savings','Budgets'].includes(page);
+  const hasPeriod = ['Dashboard','Income','Loan','Expenses','Remittances','Savings','Budgets'].includes(page);
   switch (page) {
     case 'Dashboard':
       actions = button('Log salary','salary','briefcase-business')+button('Log remittance','remit','send')+button('Quick expense','expense','plus','primary')+button('Refresh','refresh','refresh-cw');
       body = dashboard(s);
       break;
+    case 'Loan': {
+      actions = button('Add loan','new-loans','plus','primary');
+      if (!data.loans.length) {
+        body = '<p class="panel">Add a loan for each person you borrowed from.</p>';
+        break;
+      }
+      const month = months[period.month-1]+' '+period.year;
+      const summaries = data.loans.map(loan => ({loan,...loanSummary(loan)}));
+      body = `<section class="loan-ledger loan-overview" aria-labelledby="loan-overview-title">
+        <div class="loan-period"><h2 id="loan-overview-title">Loan overview</h2><small>${month}</small></div>
+        ${Array.from(loanTotals(summaries), ([currency,total]) => {
+          const progress = (total.borrowed-total.balance)/total.borrowed;
+          return `<div class="loan-total">
+            <h3>${escape(currency)}</h3>
+            <dl class="loan-figures">
+              <div class="loan-balance"><dt>Total outstanding</dt><dd>${money(total.balance/100,currency)}</dd></div>
+              <div><dt>Total borrowed</dt><dd>${money(total.borrowed/100,currency)}</dd></div>
+              <div><dt>Total repaid</dt><dd>${money(total.totalPaid/100,currency)}</dd></div>
+              <div><dt>Paid in ${month}</dt><dd>${money(total.paid/100,currency)}</dd></div>
+              ${total.left ? `<div><dt>Installments left in ${month}</dt><dd>${money(total.left/100,currency)}</dd></div>` : ''}
+            </dl>
+            <small>${rate(progress)} repaid ? ${total.settled} of ${total.count} loans fully repaid</small>
+            <progress value="${progress}" max="1" aria-label="${escape(currency)} loan repayment progress"></progress>
+          </div>`;
+        }).join('')}
+      </section>
+      <section class="loan-ledger" aria-labelledby="loan-ledger-title">
+        <div class="loan-period"><h2 id="loan-ledger-title">Loans by lender</h2><small>Payments for ${month}</small></div>
+        ${summaries.map(({loan,due,paid,left,balance,monthlyPayments}) => {
+          return `<article class="loan-entry" aria-labelledby="lender-${escape(loan.id)}">
+            <div><h3 id="lender-${escape(loan.id)}">${escape(loan.name)}</h3><small>Borrowed ${escape(displayedDate(loan.date))}${balance === 0 ? ' ? Fully repaid' : ''}</small></div>
+            <dl class="loan-figures">
+              <div class="loan-balance"><dt>Current balance</dt><dd>${money(balance,loan.currency)}</dd></div>
+              <div><dt>Amount borrowed</dt><dd>${money(loan.opening,loan.currency)}</dd></div>
+              <div><dt>Paid in selected month</dt><dd>${money(paid,loan.currency)}</dd></div>
+              ${loan.monthly ? `<div><dt>Monthly installment</dt><dd>${money(due,loan.currency)}</dd></div>
+                <div><dt>Still due this month</dt><dd>${money(left,loan.currency)}</dd></div>` : ''}
+            </dl>
+            <div class="loan-actions">
+              ${button('Log repayment','repay','plus','primary',loan.id)}
+              ${button('Edit loan','edit-loans','','',loan.id)}
+            </div>
+            ${monthlyPayments.length ? `<details class="loan-history">
+              <summary>${monthlyPayments.length} ${monthlyPayments.length === 1 ? 'payment' : 'payments'} in ${month}</summary>
+              ${transactionTable(monthlyPayments,true,loan)}
+            </details>` : ''}
+          </article>`;
+        }).join('')}
+      </section>`;
+      break;
+    }
     case 'Income':
     case 'Expenses': {
       const income = page === 'Income';
       actions = button(income ? 'Add income' : 'Add expense',income ? 'income' : 'expense','plus','primary');
+      if (income) actions += button('Set monthly salary','salary-plan','repeat');
       if (!income) actions += button('New expense category','expense-category','tags');
       body = listTransactions(income ? 'Income' : 'Expense');
       break;
@@ -385,7 +515,7 @@ function render() {
 function editor(key,item = {}) {
   editing = {key,id:item.id};
   $('editor-title').textContent = key === 'settings' ? 'Edit settings' : (item.id ? 'Edit ' : 'Add ') + ({
-    transactions:(item.type || 'transaction').toLowerCase(),budgets:'budget',goals:'savings goal',accounts:'account',categories:'category',recurring:'recurring rule',
+    transactions:(item.type || 'transaction').toLowerCase(),budgets:'budget',goals:'savings goal',accounts:'account',categories:'category',recurring:'recurring rule',loans:'loan',
   })[key];
   $('form-error').textContent = '';
   renderFields(key,item);
@@ -401,13 +531,17 @@ function renderFields(key,item) {
   switch (key) {
     case 'transactions': {
       const type = item.type || 'Expense', currency = item.currency || data.settings.currency;
+      const loan = data.loans.find(entry => entry.id === item.loan);
       const isSavings = ['Savings Deposit','Savings Withdrawal'].includes(type);
       const isFlow = ['Income','Expense'].includes(type);
       const filterAccounts = (keep,savings) => accountOptions(keep).filter(([id]) => !isSavings || (data.accounts.find(a => a.id === id).type === 'Savings') === savings);
-      html = field('date','Date',item.date || data.today,'date',`required max="${data.today}"`) + amount() +
-        select('currency','Currency',currencyOptions(data.currencies),currency) +
+      html = field('date','Date',item.date || data.today,'date',`required max="${data.today}"`) + amount('amount',loan ? 'Amount paid' : 'Amount') +
+        select('currency',loan ? 'Payment currency' : 'Currency',currencyOptions(data.currencies),currency) +
         (currency !== data.settings.currency ? num('rate',`${data.settings.currency} per 1 ${currency}`,item.rate,'any','0.00000001') : '') +
-        (isFlow ? select('category','Category',categoryOptions(type,item.category),item.category) : '') +
+        (loan ? `<p class="wide">Repayment to ${escape(loan.name)}</p>` +
+          field('loan','',loan.id,'hidden') + field('category','',item.category,'hidden') +
+          (currency !== loan.currency ? amount('loanCredit',`Amount credited to loan (${loan.currency})`,item.loanCredit || item.base) : '') :
+          isFlow ? select('category','Category',categoryOptions(type,item.category),item.category) : '') +
         (type !== 'Income' ? select('source','From account',filterAccounts(item.source,type === 'Savings Withdrawal'),item.source) : '') +
         (type !== 'Expense' ? select('destination','To account',filterAccounts(item.destination,type === 'Savings Deposit'),item.destination) : '') +
         (isSavings ? select('goal','Savings goal',data.goals.map(g => [g.id,g.name]),item.goal) : '') +
@@ -444,6 +578,13 @@ function renderFields(key,item) {
         field('date','Next due date',item.date || data.today,'date','required') + status() + notes('description','Notes',item.description);
       break;
     }
+    case 'loans':
+      html = field('name','Lender name',item.name,'text','required maxlength="120"') +
+        select('currency','Original loan currency',currencyOptions(data.currencies),item.currency || data.settings.currency) +
+        amount('opening','Amount borrowed in loan currency',item.opening) +
+        field('date','Date borrowed',item.date || data.today,'date','required') +
+        field('monthly','Monthly installment in loan currency (optional)',item.monthly || '','number','min="0" step="0.01"');
+      break;
     case 'settings':
       html = field('name','User name',item.name,'text','maxlength="120"') +
         select('sendingCountry','Sending country',countryOptions(),item.sendingCountry) +
@@ -462,7 +603,17 @@ const status = (message = '',error = false) => {
   $('status').classList.toggle('error',error);
 };
 async function refresh() {
-  data = await rpc('getFinance');
+  let timeout;
+  try {
+    data = await Promise.race([
+      rpc('getFinance'),
+      new Promise((_,reject) => {
+        timeout = setTimeout(() => reject(new Error('Google Apps Script did not respond. Reload the page or use Retry.')),25000);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timeout);
+  }
   if (!period) period = {year:Number(data.today.slice(0,4)),month:Number(data.today.slice(5,7))};
   render();
 }
@@ -506,19 +657,25 @@ document.addEventListener('change',event => {
     $('edit-form').elements.type.focus();
   }
 });
-function setMenu(open) {
-  $('sidebar').toggleAttribute('data-open',open);
-  $('menu-toggle').setAttribute('aria-expanded',String(open));
-}
-$('menu-toggle').addEventListener('click',() => setMenu(!$('sidebar').hasAttribute('data-open')));
-document.addEventListener('keydown',event => {
-  if (event.key === 'Escape' && $('sidebar').hasAttribute('data-open')) {
-    setMenu(false);
-    $('menu-toggle').focus();
-  }
+const mobileMenu = $('mobile-menu');
+const mobileLayout = () => $('menu-toggle').getClientRects().length > 0;
+$('menu-toggle').addEventListener('click',() => {
+  mobileMenu.append($('nav'));
+  mobileMenu.showModal();
+  $('menu-toggle').setAttribute('aria-expanded','true');
+});
+$('menu-close').addEventListener('click',() => mobileMenu.close());
+mobileMenu.addEventListener('click',event => {
+  if (event.target === mobileMenu && event.clientX >= mobileMenu.getBoundingClientRect().right) mobileMenu.close();
+});
+mobileMenu.addEventListener('close',() => {
+  $('sidebar').append($('nav'));
+  $('menu-toggle').setAttribute('aria-expanded','false');
+});
+window.addEventListener('resize',() => {
+  if (!mobileLayout() && mobileMenu.open) mobileMenu.close();
 });
 document.addEventListener('click',async event => {
-  if (!event.target.closest('#sidebar')) setMenu(false);
   const target = event.target.closest('button[data-action]');
   if (!target || target.disabled) return;
   const {action,id} = target.dataset;
@@ -526,8 +683,8 @@ document.addEventListener('click',async event => {
     page = id;
     search = accountFilter = categoryFilter = '';
     status();
-    const mobile = $('menu-toggle').getClientRects().length > 0;
-    setMenu(false);
+    const mobile = mobileLayout();
+    if (mobileMenu.open) mobileMenu.close();
     render();
     (mobile ? $('menu-toggle') : $('nav').querySelector('[aria-current="page"]')).focus({preventScroll:true});
     window.scrollTo(0,0);
@@ -538,6 +695,18 @@ document.addEventListener('click',async event => {
   if (verb === 'new') return editor(key);
   if (action === 'settings') return editor('settings',data.settings);
   if (action === 'expense-category') return editor('categories',{type:'Expense'});
+  if (action === 'salary-plan') {
+    const category = salaryCategory();
+    const rule = data.recurring.find(r => r.type === 'Income' && r.category === category?.id &&
+      r.frequency === 'Monthly' && r.status === 'Active');
+    if (category?.status !== 'Active') return status('Enable the Monthly Salary category in Categories.',true);
+    return editor('recurring',rule || {type:'Income',category:category.id,frequency:'Monthly'});
+  }
+  if (action === 'repay') {
+    const category = loanCategory();
+    if (category?.status !== 'Active') return status('Enable the Loan Repayment category in Categories.',true);
+    return editor('transactions',{type:'Expense',category:category.id,date:data.today,loan:id});
+  }
   if (action === 'salary' || action === 'remit') {
     const category = action === 'salary' ? salaryCategory() : remittanceCategory();
     if (category?.status !== 'Active') return status('Enable the '+(action === 'salary' ? 'Monthly Salary' : 'Money Sent to Bangladesh')+' category in Categories.',true);

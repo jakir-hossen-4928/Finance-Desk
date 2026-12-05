@@ -1,4 +1,4 @@
-﻿const assert = require('node:assert/strict');
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -60,10 +60,10 @@ const read = name => fs.readFileSync(path.join(__dirname,name),'utf8').replace(/
 vm.runInContext(read('Code.gs'),context);
 const {setupDatabase, saveFinance, getFinance, deleteFinance, runRecurring, nextDue_} = context;
 setupDatabase();
-assert.equal(sheets.size,7);
+assert.equal(sheets.size,8);
 assert.equal(book.timezone,'Asia/Riyadh');
 assert.equal(getFinance().accounts.length,4);
-assert.equal(getFinance().categories.length,26);
+assert.equal(getFinance().categories.length,27);
 assert.equal(getFinance().settings.theme,'Light');
 const settingsSheet = sheets.get('Settings');
 settingsSheet.rows[0].length = settingsSheet.rows[1].length = 7;
@@ -79,7 +79,7 @@ assert.equal(getFinance().settings.receivingCountry,'PH');
 assert.throws(() => saveFinance('transactions',{type:'Income', currency:'SAR', amount:10,date:'2026-02-30'}),/valid date/);
 saveFinance('categories',{id:'expense-0', name:'Housing',type:'Expense',status:'Active'});
 setupDatabase();
-assert.equal(getFinance().categories.length,26);
+assert.equal(getFinance().categories.length,27);
 assert.equal(getFinance().categories.find(c => c.id === 'expense-0').name,'Housing');
 
 const add = transaction => saveFinance('transactions',{date:'2026-12-01',currency:'SAR',...transaction});
@@ -148,12 +148,86 @@ for (const [currency, amount, rate, expected] of [
   assert.equal(getFinance().transactions.find(t => t.id === id).base,expected);
   deleteFinance('transactions',id);
 }
+settingsSheet.rows[0].length = settingsSheet.rows[1].length = 9;
+setupDatabase();
+assert.equal(getFinance().settings.receivingCountry,'PH');
+const loanSettings = {...getFinance().settings, loanOpening:250.30, loanMonthly:200, loanStart:'2026-12-01'};
+saveFinance('settings',loanSettings);
+const repayment = add({type:'Expense',category:'expense-18',amount:150.10,source:'account-0'});
+const transactionSheet = sheets.get('Transactions');
+transactionSheet.rows.forEach(row => { row.length = 15; });
+setupDatabase();
+setupDatabase();
+assert.equal(getFinance().loans.length,1);
+assert.equal(transactionSheet.rows[0][15],'Loan ID');
+
+const second = saveFinance('loans',{name:'Second lender',opening:900,monthly:100,date:'2026-12-01'});
+const paySecond = {type:'Expense',category:'expense-18',amount:75,source:'account-0',loan:second};
+const secondPayment = add(paySecond);
+assert.equal(getFinance().transactions.find(t => t.id === secondPayment).loan,second);
+assert.throws(() => add({...paySecond,loan:'missing'}),/valid loan/);
+assert.throws(() => add({...paySecond,date:'2026-11-30'}),/valid loan/);
+assert.throws(() => add({...paySecond,category:'expense-0'}),/valid loan/);
+clientContext.fixture = getFinance();
+vm.runInContext(`
+  data = fixture;
+  decemberLoan = loanSummary(data.loans[0]);
+  secondLoan = loanSummary(data.loans[1]);
+  period = {month:1,year:2027};
+  januaryLoan = loanSummary(data.loans[0]);
+`,clientContext);
+assert.equal(clientContext.decemberLoan.paid,150.10);
+assert.equal(clientContext.decemberLoan.left,49.90);
+assert.equal(clientContext.decemberLoan.balance,100.20);
+assert.equal(clientContext.secondLoan.paid,75);
+assert.equal(clientContext.secondLoan.left,25);
+assert.equal(clientContext.secondLoan.balance,825);
+assert.equal(clientContext.januaryLoan.due,100.20);
+assert.equal(clientContext.januaryLoan.paid,0);
+// Simulate an upgrade with an existing same-currency repayment.
+sheets.get('Loans').rows.forEach(row => { row.length = 5; });
+transactionSheet.rows.forEach(row => { row.length = 16; });
+setupDatabase();
+assert.equal(getFinance().loans.find(loan => loan.id === second).currency,'SAR');
+assert.equal(getFinance().transactions.find(t => t.id === secondPayment).loan,second);
+const bdt = saveFinance('loans',{name:'BDT lender',currency:'BDT',opening:10000,monthly:'',date:'2026-12-01'});
+const crossCurrency = {...paySecond,loan:bdt,amount:100};
+assert.throws(() => add(crossCurrency),/valid number/);
+const bdtPayment = add({...crossCurrency,loanCredit:3200});
+const directPayment = add({...crossCurrency,currency:'BDT',amount:800,rate:0.03});
+const state = getFinance();
+assert.equal(state.transactions.find(t => t.id === bdtPayment).base,100);
+assert.equal(state.transactions.find(t => t.id === bdtPayment).loanCredit,3200);
+assert.equal(state.transactions.find(t => t.id === directPayment).loanCredit,800);
+assert.throws(() => saveFinance('loans',{...state.loans.find(loan => loan.id === bdt),currency:'SAR'}),/cannot change/);
+clientContext.fixture = state;
+vm.runInContext(`
+  data = fixture;
+  period = {month:12,year:2026};
+  bdtLoan = loanSummary(data.loans.find(loan => loan.currency === 'BDT'));
+  totals = loanTotals(data.loans.map(loan => ({loan,...loanSummary(loan)})));
+`,clientContext);
+assert.equal(clientContext.bdtLoan.paid,4000);
+assert.equal(clientContext.bdtLoan.due,0);
+assert.equal(clientContext.bdtLoan.monthlyPayments.length,2);
+assert.equal(clientContext.januaryLoan.monthlyPayments.length,0);
+assert.equal(clientContext.bdtLoan.balance,6000);
+assert.equal(clientContext.totals.size,2);
+assert.equal(clientContext.totals.get('BDT').borrowed,1000000);
+assert.equal(clientContext.totals.get('BDT').totalPaid,400000);
+assert.equal(clientContext.totals.get('BDT').balance,600000);
+assert.equal(clientContext.totals.get('SAR').count,2);
+deleteFinance('transactions',bdtPayment);
+deleteFinance('transactions',directPayment);
+for (const id of [repayment,secondPayment]) deleteFinance('transactions',id);
 new vm.Script(client);
 assert.equal(JSON.parse(read('appsscript.json')).webapp.access,'MYSELF');
 console.log('Finance assertions passed.');
 
 if (process.argv.includes('--serve')) {
   const google = 'window.google = {script:{run:{withSuccessHandler(success) { return {withFailureHandler(failure) { return new Proxy({}, {get: (_,method) => async (...args) => { try { const response = await fetch("/rpc",{method:"POST",body:JSON.stringify({method,args})}); const result = await response.json(); if (!response.ok) throw new Error(result.error); success(result.value); } catch(error) { failure(error); } }}); }}; }}}};';
+  sheets.get('Loans').rows.splice(1);
+  saveFinance('settings',{...loanSettings,loanOpening:0,loanMonthly:0});
   require('node:http').createServer(async (request,response) => {
     if (request.url === '/rpc' && request.method === 'POST') {
       try {
