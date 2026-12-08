@@ -76,6 +76,12 @@ assert.throws(() => saveFinance('settings',{...settings, receivingCountry:'inval
 saveFinance('settings',settings);
 assert.equal(getFinance().settings.sendingCountry,'US');
 assert.equal(getFinance().settings.receivingCountry,'PH');
+assert.equal(getFinance().settings.language,'English');
+assert.throws(() => saveFinance('settings',{...settings, language:'French'}));
+saveFinance('settings',{...settings, language:'Arabic'});
+assert.equal(getFinance().settings.language,'Arabic');
+saveFinance('settings',settings);
+assert.equal(getFinance().settings.language,'English');
 assert.throws(() => saveFinance('transactions',{type:'Income', currency:'SAR', amount:10,date:'2026-02-30'}),/valid date/);
 saveFinance('categories',{id:'expense-0', name:'Housing',type:'Expense',status:'Active'});
 setupDatabase();
@@ -111,7 +117,8 @@ assert.equal(getFinance().transactions.length,4);
 
 const html = read('Index.html');
 const client = html.split('<script>').at(-1).split('</script>')[0];
-const clientContext = vm.createContext({fixture:getFinance()});
+const documentStub = {documentElement:{}, querySelectorAll:()=>[], getElementById:()=>({setAttribute(){}})};
+const clientContext = vm.createContext({fixture:getFinance(), document:documentStub});
 vm.runInContext(client.slice(0,client.indexOf("document.addEventListener('input'")) + `
   data = fixture;
   period = {month:12,year:2026};
@@ -140,6 +147,23 @@ assert.equal(clientContext.result.expense,487.5);
 assert.equal(clientContext.result.budgetRemaining,-12.5);
 assert.equal(clientContext.result.incomeGrowth,0.25);
 assert.equal(clientContext.firstFiscalMonth,'Jan 2026');
+// Arabic locale: right-to-left document, Saudi month names, Western digits, flipped flow arrows.
+vm.runInContext(`setLang('Arabic'); data=fixture; period={month:12,year:2026};
+  arabicDashboard=dashboard(summary()); arabicMoney=money(1234.5); arabicFlow=flow(); arabicMonth=months[0];
+  arabicTable=transactionTable(summary().current,false);`,clientContext);
+assert.equal(clientContext.document.documentElement.dir,'rtl');
+assert.equal(clientContext.document.documentElement.lang,'ar');
+assert.ok(/[؀-ۿ]/.test(clientContext.arabicDashboard));
+assert.ok(clientContext.arabicDashboard.includes('المتاح للإنفاق'));
+assert.ok(!clientContext.arabicDashboard.includes('Available to spend'));
+assert.ok(clientContext.arabicMoney.includes('1,234.50') && clientContext.arabicMoney.includes('SAR'));
+assert.ok(!/[؀-ۿ]/.test(clientContext.arabicMoney));
+assert.equal(clientContext.arabicFlow,' ← ');
+assert.equal(clientContext.arabicMonth,'يناير');
+assert.ok(clientContext.arabicTable.includes('التاريخ'));
+vm.runInContext(`setLang('English');`,clientContext);
+assert.equal(clientContext.document.documentElement.dir,'ltr');
+assert.equal(clientContext.document.documentElement.lang,'en');
 for (const [currency, amount, rate, expected] of [
   ['PHP',1000,0.064,64], ['IDR',100000,0.00023,23], ['PKR',2500,0.0134,33.5],
 ]) {

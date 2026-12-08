@@ -6,7 +6,7 @@ const SCHEMA = {
   goals: ['Savings Goals', 'Goal ID|Goal Name|Target Amount|Initial Saved Amount|Target Date|Description|Status|Created At', 'id name target initial date description status created'],
   recurring: ['Recurring Transactions', 'Recurring ID|Transaction Type|Category|Amount|Account|Frequency|Next Due Date|Description|Status', 'id type category amount account frequency date description status'],
   loans: ['Loans', 'Loan ID|Lender|Opening Balance|Monthly Installment|Tracking Start|Original Currency', 'id name opening monthly date currency'],
-  settings: ['Settings', 'User Name|Base Currency|Timezone|Theme|Date Format|Monthly Savings Target|Financial Year Start|Sending Country|Receiving Country|Loan Opening Balance|Loan Monthly Payment|Loan Tracking Start', 'name currency timezone theme format target yearStart sendingCountry receivingCountry loanOpening loanMonthly loanStart'],
+  settings: ['Settings', 'User Name|Base Currency|Timezone|Theme|Date Format|Monthly Savings Target|Financial Year Start|Sending Country|Receiving Country|Loan Opening Balance|Loan Monthly Payment|Loan Tracking Start|Language', 'name currency timezone theme format target yearStart sendingCountry receivingCountry loanOpening loanMonthly loanStart language'],
 };
 const LEGACY_LOAN = 'legacy-loan';
 const TZ = 'Asia/Riyadh';
@@ -21,6 +21,7 @@ const FREQUENCIES = ['Weekly', 'Monthly', 'Yearly'];
 const STATUSES = ['Active', 'Inactive'];
 const THEMES = ['Light', 'Dark', 'System'];
 const FORMATS = ['DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'];
+const LANGUAGES = ['English', 'Arabic'];
 const DEFAULT_CATEGORIES = {
   Income: 'Monthly Salary|Freelancing|Business Income|Overtime|Bonus|Commission|Gifts|Other Income',
   Expense: 'Room Rent|Food and Groceries|Restaurants|Transportation|Electricity|Water Bills|Internet|Mobile Recharge|Shopping|Healthcare|Family Support|Money Sent to Bangladesh|Subscriptions|Entertainment|Education|Travel|Electronics|Other Expenses|Loan Repayment',
@@ -62,7 +63,7 @@ function setupDatabase() {
       }
     }
     if (!read_(book, 'settings').length) write_(book, 'settings', {
-      name: '', currency: 'SAR', timezone: TZ, theme: 'Light', format: FORMATS[0], target: 0, yearStart: 1,
+      name: '', currency: 'SAR', timezone: TZ, theme: 'Light', format: FORMATS[0], target: 0, yearStart: 1, language: LANGUAGES[0],
     }, 2);
     const settings = read_(book, 'settings')[0];
     if (settings.loanOpening > 0 && !read_(book, 'loans').some(loan => loan.id === LEGACY_LOAN)) {
@@ -97,7 +98,7 @@ function setupDatabase() {
       ['accounts', 4, CURRENCIES], ['accounts', 6, STATUSES], ['categories', 3, TYPES.slice(0, 2)],
       ['categories', 6, STATUSES], ['goals', 7, ['Active', 'Completed']], ['recurring', 2, TYPES.slice(0, 2)],
       ['recurring', 6, FREQUENCIES], ['recurring', 9, STATUSES], ['settings', 2, CURRENCIES],
-      ['settings', 4, THEMES], ['settings', 5, FORMATS],
+      ['settings', 4, THEMES], ['settings', 5, FORMATS], ['settings', 14, LANGUAGES],
     ]) {
       const sheet = sheet_(book, key);
       sheet.getRange(2, column, sheet.getMaxRows() - 1)
@@ -198,6 +199,7 @@ function state_(book) {
   data.settings = data.settings[0];
   data.settings.sendingCountry = Object.hasOwn(COUNTRY_CURRENCIES, data.settings.sendingCountry) ? data.settings.sendingCountry : 'SA';
   data.settings.receivingCountry = Object.hasOwn(COUNTRY_CURRENCIES, data.settings.receivingCountry) ? data.settings.receivingCountry : 'BD';
+  data.settings.language = LANGUAGES.includes(data.settings.language) ? data.settings.language : LANGUAGES[0];
   data.loans.forEach(loan => { loan.currency = loan.currency || data.settings.currency; });
   return data;
 }
@@ -371,6 +373,7 @@ function saveFinance(key, input) {
           loanMonthly: money_((input.loanMonthly ?? previous.loanMonthly) || 0),
           loanStart: '',
           receivingCountry: option_(input.receivingCountry ?? previous.receivingCountry, Object.keys(COUNTRY_CURRENCIES)),
+          language: option_(input.language ?? previous.language, LANGUAGES),
         };
         if (item.loanOpening) {
           if (!item.loanMonthly) throw new Error('Enter a positive monthly loan payment.');

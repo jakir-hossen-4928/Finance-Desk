@@ -15,6 +15,7 @@ A personal finance dashboard for salary, extra income, loan repayments, expenses
 - **Budgets and savings goals** with progress, deposits, withdrawals, and recurring entries.
 - **Remittances** with transfer history and a payout estimator that uses the sending and receiving countries saved in Settings. The estimator uses the provider rate you enter and shows the amount before fees.
 - **14 currencies** including SAR, BDT, PHP, IDR, PKR, INR, NPR, LKR, EGP, SDG, ETB, KES, UGX, and USD. The default base currency is SAR, and the app uses Asia/Riyadh dates.
+- **English or Saudi Arabic interface.** Settings → Language switches the whole dashboard to Arabic and flips the layout to right-to-left; money keeps Western digits (0-9) to match the sheet and bank output.
 
 ## Set up your Google Sheet
 
@@ -37,7 +38,7 @@ Account balances and budgets use the base currency. For an entry in a different 
 
 ### Remittance countries
 
-When upgrading an existing installation, run **setupDatabase** again after replacing the project files. It adds the country columns to the existing Settings tab. The default route is Saudi Arabia to Bangladesh. Select **Edit settings** to change the sending and receiving countries. The picker covers the countries whose currencies the ledger supports. The route sets the currencies for new remittance entries and estimates. Existing transfers remain in the ledger under their recorded currencies.
+When upgrading an existing installation, run **setupDatabase** again after replacing the project files. It adds the country columns to the existing Settings tab, plus the Language column (default English) behind Settings → Language. The default route is Saudi Arabia to Bangladesh. Select **Edit settings** to change the sending and receiving countries. The picker covers the countries whose currencies the ledger supports. The route sets the currencies for new remittance entries and estimates. Existing transfers remain in the ledger under their recorded currencies.
 
 ### Monthly salary, extra income, and loan repayments
 

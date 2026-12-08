@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <base target="_top">
@@ -11,10 +11,10 @@
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f172a;--surface:#172033;--ink:#f1f5f9;--muted:#bac7db;--line:#35445c;--accent:#93b9ff;--primary:#2563eb;--soft:#213761;--hover:#233149;--warn:#ffb4a8;--plot:#77a7ff;--plot-alt:#94a3b8;--backdrop:#020617b3}
 @media(prefers-color-scheme:dark){:root[data-theme=system]{color-scheme:dark;--bg:#0f172a;--surface:#172033;--ink:#f1f5f9;--muted:#bac7db;--line:#35445c;--accent:#93b9ff;--primary:#2563eb;--soft:#213761;--hover:#233149;--warn:#ffb4a8;--plot:#77a7ff;--plot-alt:#94a3b8;--backdrop:#020617b3}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Segoe UI',system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.6;cursor:wait}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.layout{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}aside{background:var(--surface);color:var(--muted);border-inline-end:1px solid var(--line);padding:28px 16px}aside strong{color:var(--ink);font-size:19px;display:flex;gap:10px;align-items:center;margin:0 8px 30px}nav{display:grid;gap:5px}nav button{display:flex;align-items:center;gap:11px;background:transparent;border:0;color:inherit;text-align:left;padding:10px 12px;border-radius:9px;white-space:nowrap}nav button[aria-current=page]{background:var(--soft);color:var(--accent);font-weight:600}nav button:hover:not([aria-current=page]){background:var(--hover)}svg{width:18px;height:18px;vertical-align:middle;flex-shrink:0}
+.layout{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}aside{background:var(--surface);color:var(--muted);border-inline-end:1px solid var(--line);padding:28px 16px}aside strong{color:var(--ink);font-size:19px;display:flex;gap:10px;align-items:center;margin:0 8px 30px}nav{display:grid;gap:5px}nav button{display:flex;align-items:center;gap:11px;background:transparent;border:0;color:inherit;text-align:start;padding:10px 12px;border-radius:9px;white-space:nowrap}nav button[aria-current=page]{background:var(--soft);color:var(--accent);font-weight:600}nav button:hover:not([aria-current=page]){background:var(--hover)}svg{width:18px;height:18px;vertical-align:middle;flex-shrink:0}
 main{padding:28px clamp(16px,4vw,56px) 46px;max-width:1600px;width:100%;margin-inline:auto;align-self:start}header,.toolbar,.actions,.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions,.toolbar{justify-content:flex-start}.toolbar{margin:16px 0}.toolbar label{min-width:130px}.toolbar input[type=search]{min-width:210px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;line-height:1.1}h2{font-size:19px;letter-spacing:-.02em}h3{font-size:16px}.muted,small{color:var(--muted)}header p{margin-top:6px}#status{min-height:1.5em;margin:8px 0;color:var(--muted)}#status.error,.negative{color:var(--warn)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--ink)}.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}.btn:hover{background:var(--hover)}.primary:hover{background:light-dark(#095342,#1d4ed8)}.danger{color:var(--warn)}label{display:grid;gap:4px;color:var(--muted);font-size:13px;font-weight:600}input,select,textarea{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}textarea{resize:vertical}
-.metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin-bottom:16px}.panel,.metric{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;min-width:0}.metric{display:grid;gap:7px}.metric small{font-weight:600}.metric strong{font-size:clamp(17px,2vw,25px);letter-spacing:-.035em;overflow-wrap:anywhere}.metric:first-child{background:var(--soft)}.section-title{margin:22px 0 10px}.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.chart{height:230px;margin-top:12px}.table-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 13px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px;background:light-dark(#edf4f1,var(--surface))}tr:last-child td{border-bottom:0}td:last-child .actions{flex-wrap:nowrap}.empty{padding:18px}.goal-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.goal-grid p,.goal-grid progress{margin:6px 0}progress{width:100%;accent-color:var(--accent)}.pill{background:var(--soft);color:var(--ink);border-radius:12px;padding:2px 8px;font-size:12px}
+.metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin-bottom:16px}.panel,.metric{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;min-width:0}.metric{display:grid;gap:7px}.metric small{font-weight:600}.metric strong{font-size:clamp(17px,2vw,25px);letter-spacing:-.035em;overflow-wrap:anywhere}.metric:first-child{background:var(--soft)}.section-title{margin:22px 0 10px}.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.chart{height:230px;margin-top:12px}.table-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;text-align:start}th,td{padding:10px 13px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px;background:light-dark(#edf4f1,var(--surface))}tr:last-child td{border-bottom:0}td:last-child .actions{flex-wrap:nowrap}.empty{padding:18px}.goal-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.goal-grid p,.goal-grid progress{margin:6px 0}progress{width:100%;accent-color:var(--accent)}.pill{background:var(--soft);color:var(--ink);border-radius:12px;padding:2px 8px;font-size:12px}
 dialog{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(94vw,550px);max-height:90vh}dialog::backdrop{background:var(--backdrop)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}.wide{grid-column:1/-1}#form-error{color:var(--warn);margin:6px 0}
 
 @media(max-width:380px){.fields{grid-template-columns:1fr}}
@@ -61,11 +61,12 @@ input,select,textarea{border-color:light-dark(#788e85,#8190a5);caret-color:var(-
 @media(min-width:1800px){.dashboard-panels{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.overview{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.dashboard-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.chart{height:280px}}
 @media(max-width:1120px){.layout{grid-template-columns:174px minmax(0,1fr)}.dashboard-panels{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}}
 #mobile-bar{display:none}
-#mobile-menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(84vw,320px);height:100%;max-height:none;border:0;border-radius:0;padding:16px;overscroll-behavior:contain}
+#mobile-menu{position:fixed;inset-block:0;inset-inline-start:0;margin:0;width:min(84vw,320px);height:100%;max-height:none;border:0;border-radius:0;padding:16px;overscroll-behavior:contain}
 #mobile-menu .brand-row{margin-bottom:16px}
 body:has(#mobile-menu[open]){overflow:hidden}
 @keyframes menu-slide{from{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:no-preference){#mobile-menu[open]{animation:menu-slide .2s ease-out}}
+@keyframes menu-slide-rtl{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:no-preference){#mobile-menu[open]{animation:menu-slide .2s ease-out}[dir=rtl] #mobile-menu[open]{animation-name:menu-slide-rtl}}
 @media(max-width:900px){
   .layout{grid-template-columns:minmax(0,1fr);align-content:start}
   #sidebar{display:none}
@@ -101,59 +102,174 @@ body:has(#mobile-menu[open]){overflow:hidden}
 .loan-history summary:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1200px){.loan-entry{grid-template-columns:minmax(0,1fr) auto}.loan-figures{grid-column:1/-1;grid-row:2}}
 @media(max-width:520px){.loan-entry{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}.loan-period{padding:14px 16px}.loan-figures{grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.loan-figures .loan-balance{grid-column:1/-1}.loan-actions{flex-direction:row}.loan-actions .primary{flex:1}}
+/* RTL: grids, flex and inline axes already flip with dir. These are the physical leftovers. */
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] .metric strong,[dir=rtl] .balance-value,[dir=rtl] aside .brand-row strong{letter-spacing:normal}
+[dir=rtl] .country-flow svg{transform:scaleX(-1)}
 </style>
 </head>
 <body>
 <div class="layout">
-<div id="mobile-bar"><strong>Finance Desk</strong><button class="btn" type="button" id="menu-toggle" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false"><i data-lucide="menu"></i> Menu</button></div>
-<aside id="sidebar"><div class="brand-row"><strong>Finance Desk</strong></div><nav id="nav" aria-label="Finance sections"></nav></aside>
+<div id="mobile-bar"><strong data-t="Finance Desk">Finance Desk</strong><button class="btn" type="button" id="menu-toggle" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false"><i data-lucide="menu"></i> <span data-t="Menu">Menu</span></button></div>
+<aside id="sidebar"><div class="brand-row"><strong data-t="Finance Desk">Finance Desk</strong></div><nav id="nav" aria-label="Finance sections"></nav></aside>
 <main><header><div><h1 id="title">Dashboard</h1><p class="muted" id="subtitle"></p></div><div class="actions" id="header-actions"></div></header>
-<p id="status" role="status" aria-live="polite">Loading finance data…</p>
+<p id="status" role="status" aria-live="polite"><span data-t="Loading finance data…">Loading finance data…</span></p>
 <div id="content"></div></main>
 </div>
 <dialog id="mobile-menu" aria-labelledby="mobile-menu-title">
-<div class="brand-row"><strong id="mobile-menu-title">Finance Desk</strong><button type="button" class="btn" id="menu-close">Close</button></div>
+<div class="brand-row"><strong id="mobile-menu-title" data-t="Finance Desk">Finance Desk</strong><button type="button" class="btn" id="menu-close"><span data-t="Close">Close</span></button></div>
 </dialog>
 <dialog id="editor" aria-labelledby="editor-title"><form id="edit-form"><h2 id="editor-title"></h2>
 <div id="fields" class="fields"></div><p id="form-error" role="alert"></p>
-<div class="actions"><button type="submit" class="btn primary" id="save">Save</button><button type="button" class="btn" id="cancel">Cancel</button></div></form></dialog>
+<div class="actions"><button type="submit" class="btn primary" id="save"><span data-t="Save">Save</span></button><button type="button" class="btn" id="cancel"><span data-t="Cancel">Cancel</span></button></div></form></dialog>
 <script>
 const $ = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const icons = () => window.lucide?.createIcons();
 const types = ['Income','Expense','Savings Deposit','Savings Withdrawal','Account Transfer'];
-const currencyNames = new Intl.DisplayNames(['en'],{type:'currency'});
+let lang = 'en';
+// ar-SA defaults to Eastern digits; Saudi financial output uses 0-9, so pin the numbering system.
+const LOCALE = () => lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en';
+const AR = {
+  'Finance Desk':'مكتب المالية','Menu':'القائمة','Close':'إغلاق','Save':'حفظ','Cancel':'إلغاء',
+  'Loading finance data…':'جارٍ تحميل البيانات المالية…','Finance sections':'أقسام المالية','Records':'السجلات',
+  'Dashboard':'لوحة التحكم','Income':'الدخل','Expense':'مصروف','Expenses':'المصروفات','Loan':'القروض','loan':'قرض',
+  'Remittances':'الحوالات','Savings':'التوفير','Budgets':'الميزانيات','Accounts':'الحسابات',
+  'Recurring':'العمليات المتكررة','Categories':'الفئات','Settings':'الإعدادات',
+  'Savings Deposit':'إيداع توفير','Savings Withdrawal':'سحب توفير','Account Transfer':'تحويل بين حسابات',
+  'Select…':'اختر…','No records for this view.':'لا توجد سجلات في هذا العرض.','Edit':'تعديل','Delete':'حذف',
+  'Month':'الشهر','Year':'السنة','Search':'بحث','All accounts':'كل الحسابات','All categories':'كل الفئات',
+  'Status':'الحالة','Active':'نشط','Inactive':'غير نشط','Amount':'المبلغ','Currency':'العملة','Category':'الفئة',
+  'Notes':'الملاحظات','Actions':'الإجراءات','Type':'النوع','Date':'التاريخ','Account':'الحساب','Frequency':'التكرار',
+  'Value':'القيمة','Setting':'الإعداد','Description':'الوصف','Payment method':'طريقة الدفع',
+  'Transaction type':'نوع العملية','Account type':'نوع الحساب','Category name':'اسم الفئة','Account name':'اسم الحساب',
+  'Lender name':'اسم المقترض','Goal name':'اسم الهدف','Category or goal':'الفئة أو الهدف','Amount paid':'المبلغ المدفوع',
+  'Credited to loan':'المضاف للقرض','Budget':'الميزانية','Spent':'المصروف','Remaining':'المتبقي',
+  'Opening Balance':'الرصيد الافتتاحي','Current Balance':'الرصيد الحالي','Next due':'الاستحقاق التالي',
+  'Monthly activity':'النشاط الشهري','Payment currency':'عملة الدفع',
+  'Log salary':'تسجيل راتب','Log remittance':'تسجيل حوالة','Quick expense':'مصروف سريع','Refresh':'تحديث',
+  'Add loan':'إضافة قرض','Add income':'إضافة دخل','Add expense':'إضافة مصروف','Set monthly salary':'تحديد الراتب الشهري',
+  'New expense category':'فئة مصروفات جديدة','New goal':'هدف جديد','Add budget':'إضافة ميزانية','Transfer':'تحويل',
+  'Add account':'إضافة حساب','Post due transactions':'ترحيل العمليات المستحقة','Add recurring rule':'إضافة قاعدة متكررة',
+  'Add category':'إضافة فئة','Edit settings':'تعديل الإعدادات','Deposit':'إيداع','Withdraw':'سحب',
+  'Log repayment':'تسجيل سداد','Edit loan':'تعديل القرض','View budgets':'عرض الميزانيات','View goals':'عرض الأهداف',
+  'Set target':'تحديد هدف','Retry':'إعادة المحاولة',
+  'Welcome, {0}':'مرحباً، {0}','Total income':'إجمالي الدخل','Total expenses':'إجمالي المصروفات',
+  'Net savings':'صافي التوفير','Sent to Bangladesh':'المُرسَل إلى بنغلاديش','Salary {0}':'الراتب {0}',
+  'No prior baseline':'لا يوجد مرجع سابق','Prior month {0}':'الشهر الماضي {0}','{0} vs prior month':'{0} مقابل الشهر الماضي',
+  '{0} savings rate':'معدل التوفير {0}','{0} recorded transfer':'{0} عملية تحويل مسجلة',
+  // shortcut: Arabic counts use one/other only; the dual (2) and singular (11+) forms wait for a report that needs them.
+  '{0} recorded transfers':'{0} عمليات تحويل مسجلة','No recorded transfers':'لا توجد تحويلات مسجلة',
+  'Monthly budget':'الميزانية الشهرية','Savings target':'هدف التوفير','{0} over':'{0} زيادة','{0} left':'{0} متبقٍ',
+  '{0} of {1}':'{0} من {1}','No budget set':'لا توجد ميزانية محددة','No target set':'لا يوجد هدف محدد',
+  'Available to spend':'المتاح للإنفاق','Total account balance':'إجمالي أرصدة الحسابات','Period':'الفترة',
+  'Daily cash flow':'التدفق النقدي اليومي','Monthly plan':'الخطة الشهرية','Spending breakdown':'تفصيل الصرف',
+  'Share of monthly expenses':'نسبة من مصروفات الشهر','Financial year':'السنة المالية',
+  'Year totals and monthly figures':'إجماليات السنة والأرقام الشهرية',
+  '{0} income · {1} expenses · {2} net savings':'{0} دخل · {1} مصروفات · {2} صافي توفير',
+  'No income or expenses recorded for this month.':'لا يوجد دخل أو مصروفات مسجلة لهذا الشهر.',
+  'No income or expenses recorded for this financial year.':'لا يوجد دخل أو مصروفات مسجلة لهذه السنة المالية.',
+  'No expenses recorded for this month.':'لا توجد مصروفات مسجلة لهذا الشهر.',
+  'Sent this month':'المُرسَل هذا الشهر','Remittance estimate':'تقدير الحوالة','to':'إلى',
+  'Amount sent ({0})':'المبلغ المُرسَل ({0})','Payout currency':'عملة الاستلام','Provider rate':'سعر المزوّد',
+  '{0} per {1}':'{0} لكل {1}','Estimated amount before fees':'المبلغ التقديري قبل الرسوم',
+  'Remittance history':'سجل الحوالات','Deposits':'الإيداعات','Withdrawals':'السحوبات',
+  'Net goal contributions':'صافي إسهامات الأهداف','{0} remaining':'{0} متبقٍ','· Due {0}':'· يستحق {0}',
+  'Create a savings goal to start tracking contributions.':'أنشئ هدف توفير لبدء تتبع الإسهامات.',
+  'Savings history':'سجل التوفير',
+  'Add a loan for each person you borrowed from.':'أضف قرضاً لكل شخص اقترضت منه.','Loan overview':'نظرة عامة على القروض',
+  'Total outstanding':'إجمالي المستحق','Total borrowed':'إجمالي المقترض','Total repaid':'إجمالي المسدد',
+  'Paid in {0}':'المدفوع في {0}','Installments left in {0}':'الأقساط المتبقية في {0}',
+  '{0} repaid · {1} of {2} loans fully repaid':'{0} مسدد · {1} من {2} قرض مسدد بالكامل',
+  'Loans by lender':'القروض حسب المقترض','Payments for {0}':'المدفوعات: {0}','Borrowed {0}':'اقتُرض في {0}',
+  'Fully repaid':'مسدد بالكامل','Current balance':'الرصيد الحالي','Amount borrowed':'المبلغ المقترض',
+  'Paid in selected month':'المدفوع في الشهر المحدد','Monthly installment':'القسط الشهري',
+  'Still due this month':'المتبقي المستحق هذا الشهر','{0} payment in {1}':'{0} دفعة في {1}',
+  '{0} payments in {1}':'{0} دفعات في {1}',
+  'Account transfer history':'سجل تحويلات الحسابات','Budgeted':'المخصّص',
+  'Spent on budgeted categories':'المصروف في الفئات المخصّصة','Budget remaining':'المتبقي من الميزانية',
+  'Financial year start':'بداية السنة المالية','Financial year starts in':'تبدأ السنة المالية في',
+  'Monthly savings target':'هدف التوفير الشهري','User name':'اسم المستخدم','Sending country':'دولة الإرسال',
+  'Receiving country':'دولة الاستلام','Base currency':'العملة الأساسية','Timezone':'المنطقة الزمنية','Theme':'المظهر',
+  'Date format':'تنسيق التاريخ','Opening balance ({0})':'الرصيد الافتتاحي ({0})','Amount ({0})':'المبلغ ({0})',
+  'English':'الإنجليزية','Arabic':'العربية',
+  '{0} progress':'نسبة إنجاز {0}','{0} loan repayment progress':'نسبة إنجاز سداد القرض {0}',
+  'transaction':'عملية','budget':'ميزانية','savings goal':'هدف توفير','account':'حساب','category':'فئة',
+  'recurring rule':'قاعدة متكررة','Edit {0}':'تعديل {0}','Add {0}':'إضافة {0}',
+  'From account':'من حساب','To account':'إلى حساب','Savings goal':'هدف التوفير','Expense category':'فئة المصروفات',
+  'Target amount':'المبلغ المستهدف','Initial saved amount':'المبلغ المدخر مسبقاً','Target date':'تاريخ الاستهداف',
+  'Repayment to {0}':'سداد إلى {0}','Amount credited to loan ({0})':'المبلغ المضاف للقرض ({0})',
+  '{0} per 1 {1}':'{0} لكل 1 {1}','Original loan currency':'عملة القرض الأصلية',
+  'Amount borrowed in loan currency':'المبلغ المقترض بعملة القرض','Date borrowed':'تاريخ الاقتراض',
+  'Monthly installment in loan currency (optional)':'القسط الشهري بعملة القرض (اختياري)',
+  'Next due date':'تاريخ الاستحقاق التالي','Cash':'نقدية','Bank':'بنك','Wallet':'محفظة',
+  'Weekly':'أسبوعي','Monthly':'شهري','Yearly':'سنوي','Light':'فاتح','Dark':'داكن','System':'النظام','Completed':'مكتمل',
+  'Emergency Fund':'صندوق الطوارئ','Future Investment':'استثمار مستقبلي','Family Savings':'توفير العائلة',
+  'Travel Fund':'صندوق السفر','New Laptop or PC':'حاسوب جديد','Business Fund':'صندوق الأعمال',
+  'Personal Savings':'توفير شخصي','Amount, category, notes…':'المبلغ، الفئة، الملاحظات…',
+  'Daily income and expenses for the selected month':'الدخل والمصروفات اليومية للشهر المحدد',
+  'Monthly cash flow for the selected financial year':'التدفق النقدي الشهري للسنة المالية المحددة',
+  'Google Apps Script did not respond. Reload the page or use Retry.':'لم يستجب Google Apps Script. أعد تحميل الصفحة أو استخدم إعادة المحاولة.',
+  'Open the deployed Apps Script web app to connect to your Google Sheet.':'افتح تطبيق الويب المنشور عبر Apps Script للاتصال بورقة Google Sheet.',
+  'Permanently delete this record?':'هل تريد حذف هذا السجل نهائياً؟','Data refreshed.':'تم تحديث البيانات.',
+  'Record deleted.':'تم حذف السجل.','Record saved.':'تم حفظ السجل.','Record saved. Refresh failed. {0}':'تم حفظ السجل. فشل التحديث. {0}',
+  'Posted {0} transaction(s).':'تم ترحيل {0} عملية.',
+  'Enable the Monthly Salary category in Categories.':'فعّل فئة الراتب الشهري في الفئات.',
+  'Enable the Loan Repayment category in Categories.':'فعّل فئة سداد القرض في الفئات.',
+  'Enable the {0} category in Categories.':'فعّل فئة {0} في الفئات.',
+};
+const t = (key, ...args) => {
+  const source = lang === 'ar' && Object.hasOwn(AR, key) ? AR[key] : key;
+  return args.length ? source.replace(/\{(\d+)\}/g, (match, i) => args[i] ?? match) : source;
+};
+const flow = () => lang === 'ar' ? ' ← ' : ' → ';
+let currencyNames = new Intl.DisplayNames([LOCALE()], {type:'currency'});
+let countryNames = new Intl.DisplayNames([LOCALE()], {type:'region'});
+const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const EN_MONTHS_SHORT = EN_MONTHS.map(name => name.slice(0,3));
+const monthNames = style => Array.from({length:12},(_,i) =>
+  new Intl.DateTimeFormat(LOCALE(),{month:style,timeZone:'UTC'}).format(new Date(Date.UTC(2026,i,1))));
+let months = EN_MONTHS, monthsShort = EN_MONTHS_SHORT;
+const setLang = value => {
+  lang = value === 'Arabic' ? 'ar' : 'en';
+  currencyNames = new Intl.DisplayNames([LOCALE()], {type:'currency'});
+  countryNames = new Intl.DisplayNames([LOCALE()], {type:'region'});
+  months = monthNames('long');
+  monthsShort = monthNames('short');
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $('nav').setAttribute('aria-label', t('Finance sections'));
+};
 const currencyOptions = codes => codes.map(code => [code,code+' – '+currencyNames.of(code)]);
-const countryNames = new Intl.DisplayNames(['en'],{type:'region'});
 const countryOptions = () => Object.keys(data.countryCurrencies).map(code => [code,countryNames.of(code)])
-  .sort((a,b) => a[1].localeCompare(b[1]));
-const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  .sort((a,b) => a[1].localeCompare(b[1], LOCALE()));
 const sections = {Dashboard:'layout-dashboard', Income:'arrow-down-left', Loan:'hand-coins', Expenses:'receipt', Remittances:'send', Savings:'piggy-bank', Budgets:'chart-pie', Accounts:'landmark', Recurring:'repeat', Categories:'tags', Settings:'settings'};
 let data, period, page = 'Dashboard', editing, charts = [], search = '', accountFilter = '', categoryFilter = '';
 const rpc = (method, ...args) => new Promise((resolve, reject) => {
-  if (!window.google?.script?.run) return reject(new Error('Open the deployed Apps Script web app to connect to your Google Sheet.'));
+  if (!window.google?.script?.run) return reject(new Error(t('Open the deployed Apps Script web app to connect to your Google Sheet.')));
   google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[method](...args);
 });
-const money = (value, currency = data.settings.currency) => new Intl.NumberFormat('en', {style:'currency',currency,currencyDisplay:'code'}).format(value);
-const rate = value => value === null ? '—' : new Intl.NumberFormat('en', {style:'percent',maximumFractionDigits:1}).format(value);
+const money = (value, currency = data.settings.currency) => new Intl.NumberFormat(LOCALE(), {style:'currency',currency,currencyDisplay:'code'}).format(value);
+const rate = value => value === null ? '—' : new Intl.NumberFormat(LOCALE(), {style:'percent',maximumFractionDigits:1}).format(value);
 const label = (key,id) => data[key].find(item => item.id === id)?.name || id || '—';
 const displayedDate = value => {
   if (!value) return '—';
   const [y,m,d] = value.split('-');
   return data.settings.format === 'DD/MM/YYYY' ? [d,m,y].join('/') : data.settings.format === 'MM/DD/YYYY' ? [m,d,y].join('/') : value;
 };
-const button = (caption,action,icon = '',kind = '',id = '') => `<button class="btn ${kind}" type="button" data-action="${action}" data-id="${escape(id)}">${icon ? `<i data-lucide="${icon}"></i>` : ''}${escape(caption)}</button>`;
+const button = (caption,action,icon = '',kind = '',id = '') => `<button class="btn ${kind}" type="button" data-action="${action}" data-id="${escape(id)}">${icon ? `<i data-lucide="${icon}"></i>` : ''}${escape(t(caption))}</button>`;
 const entries = (items, keep) => items.filter(item => item.status === 'Active' || item.id === keep).map(item => [item.id,item.name]);
 const options = (items, current) => items.map(entry => {
   const [value,title] = Array.isArray(entry) ? entry : [entry,entry];
   return `<option value="${escape(value)}"${String(value) === String(current) ? ' selected' : ''}>${escape(title)}</option>`;
 }).join('');
-const select = (name,title,items,value) => `<label>${title}<select name="${name}" aria-label="${escape(title)}" required>${options([['','Select…'],...items],value)}</select></label>`;
-const field = (name,title,value = '',type = 'text',attributes = '') => `<label>${title}<input name="${name}" type="${type}" value="${escape(value)}" ${attributes}></label>`;
-const notes = (name,title,value) => `<label class="wide">${title}<textarea name="${name}" maxlength="1000" rows="3">${escape(value)}</textarea></label>`;
+const translated = values => values.map(value => [value, t(value)]);
+const select = (name,title,items,value) => `<label>${t(title)}<select name="${name}" aria-label="${escape(t(title))}" required>${options([['',t('Select…')],...items],value)}</select></label>`;
+const field = (name,title,value = '',type = 'text',attributes = '') => `<label>${t(title)}<input name="${name}" type="${type}" value="${escape(value)}" ${attributes}></label>`;
+const notes = (name,title,value) => `<label class="wide">${t(title)}<textarea name="${name}" maxlength="1000" rows="3">${escape(value)}</textarea></label>`;
 const num = (name,title,value,step = '0.01',min = '0') => field(name,title,value,'number',`required step="${step}" min="${min}"`);
-const table = (head,rows) => rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Records"><table role="table"><thead role="rowgroup"><tr role="row">${head.map(x => `<th scope="col" role="columnheader">${x}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows.map(row => `<tr role="row">${row.map((x,i) => `<td role="cell" data-label="${escape(head[i])}"><div class="cell-value">${x}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="panel muted">No records for this view.</p>';
-const heading = title => `<div class="section-title"><h2>${title}</h2></div>`;
+const table = (head,rows) => rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="${escape(t('Records'))}"><table role="table"><thead role="rowgroup"><tr role="row">${head.map(x => `<th scope="col" role="columnheader">${t(x)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows.map(row => `<tr role="row">${row.map((x,i) => `<td role="cell" data-label="${escape(t(head[i]))}"><div class="cell-value">${x}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="panel muted">${t('No records for this view.')}</p>`;
+const heading = title => `<div class="section-title"><h2>${t(title)}</h2></div>`;
 const editButtons = (key,id,remove = true) => `<div class="actions">${button('Edit','edit-'+key,'','',id)}${remove ? button('Delete','delete-'+key,'','danger',id) : ''}</div>`;
 const range = (items, start, end) => items.filter(t => t.date >= start && t.date <= end);
 const sum = (items,type) => items.filter(t => t.type === type).reduce((total,t) => total + Number(t.base),0);
@@ -191,12 +307,12 @@ function summary() {
 
 function transactionTable(items, editable = true, loan) {
   return table(['Date','Type','Category or goal','Accounts','Amount',...(loan ? ['Credited to loan'] : []),'Notes',...(editable ? ['Actions'] : [])],
-    [...items].sort((a,b) => b.date.localeCompare(a.date) || String(b.created).localeCompare(String(a.created))).map(t => [
-      escape(displayedDate(t.date)),escape(t.type),escape(t.category ? label('categories',t.category) : label('goals',t.goal)),
-      escape([t.source,t.destination].filter(Boolean).map(id => label('accounts',id)).join(' → ')),
-      escape(money(t.amount,t.currency)) + (t.currency !== data.settings.currency ? `<br><small>${escape(money(t.base))}</small>` : ''),
-      ...(loan ? [escape(money(t.loanCredit || t.base,loan.currency))] : []),
-      escape([t.description,t.payment].filter(Boolean).join(' · ')),...(editable ? [editButtons('transactions',t.id)] : []),
+    [...items].sort((a,b) => b.date.localeCompare(a.date) || String(b.created).localeCompare(String(a.created))).map(tx => [
+      escape(displayedDate(tx.date)),escape(t(tx.type)),escape(tx.category ? label('categories',tx.category) : label('goals',tx.goal)),
+      escape([tx.source,tx.destination].filter(Boolean).map(id => label('accounts',id)).join(flow())),
+      escape(money(tx.amount,tx.currency)) + (tx.currency !== data.settings.currency ? `<br><small>${escape(money(tx.base))}</small>` : ''),
+      ...(loan ? [escape(money(tx.loanCredit || tx.base,loan.currency))] : []),
+      escape([tx.description,tx.payment].filter(Boolean).join(' · ')),...(editable ? [editButtons('transactions',tx.id)] : []),
     ]));
 }
 function periodControls() {
@@ -204,7 +320,7 @@ function periodControls() {
   [...data.transactions,...data.budgets,...data.loans].forEach(item => years.add(item.year || Number(item.date.slice(0,4))));
   const currentYear = Number(data.today.slice(0,4));
   for (let year = currentYear-10; year <= currentYear+5; year++) years.add(year);
-  return `<div class="toolbar period-toolbar"><label>Month<select id="month">${options(months.map((m,i) => [i+1,m]),period.month)}</select></label><label>Year<select id="year">${options([...years].sort((a,b) => b-a),period.year)}</select></label></div>`;
+  return `<div class="toolbar period-toolbar"><label>${t('Month')}<select id="month">${options(months.map((m,i) => [i+1,m]),period.month)}</select></label><label>${t('Year')}<select id="year">${options([...years].sort((a,b) => b-a),period.year)}</select></label></div>`;
 }
 function budgetTable(budgets) {
   return table(['Category','Budget','Spent','Remaining','Notes','Actions'],budgets.map(b => [
@@ -220,7 +336,7 @@ function fiscalSeries() {
     const month = (first+i-1)%12 + 1;
     const key = monthKey(year+Math.floor((first+i-1)/12),month);
     const items = range(data.transactions,key+'-01',key+'-31');
-    return { label:months[month-1].slice(0,3)+' '+key.slice(0,4), income:sum(items,'Income'), expense:sum(items,'Expense') };
+    return { label:monthsShort[month-1]+' '+key.slice(0,4), income:sum(items,'Income'), expense:sum(items,'Expense') };
   });
 }
 
@@ -268,15 +384,15 @@ const remittanceCategory = () => trackedCategory('expense-11','Money Sent to Ban
 const remittanceRecords = items => items.filter(t => t.type === 'Expense' && t.category === remittanceCategory()?.id);
 
 function comparison(value, previous, change) {
-  if (!previous) return value ? 'No prior baseline' : '—';
-  if (previous < 5) return 'Prior month '+money(previous);
-  return (change > 0 ? '+' : '')+rate(change)+' vs prior month';
+  if (!previous) return value ? t('No prior baseline') : '—';
+  if (previous < 5) return t('Prior month {0}', money(previous));
+  return t('{0} vs prior month', (change > 0 ? '+' : '')+rate(change));
 }
 
 function planRow(title, amount, detail, ratio, action, over = false) {
   return `<div class="plan-row ${over ? 'over' : ''}">
-    <div><h3>${title}</h3><small>${detail}</small></div><strong class="${over ? 'negative' : ''}">${amount}</strong>
-    ${ratio === null ? '' : `<progress max="1" value="${Math.max(0,Math.min(1,ratio))}" aria-label="${title} progress"></progress>`}
+    <div><h3>${t(title)}</h3><small>${t(detail)}</small></div><strong class="${over ? 'negative' : ''}">${amount}</strong>
+    ${ratio === null ? '' : `<progress max="1" value="${Math.max(0,Math.min(1,ratio))}" aria-label="${t('{0} progress',t(title))}"></progress>`}
     ${action}</div>`;
 }
 
@@ -285,10 +401,10 @@ function dashboard(s) {
   const remit = remittanceRecords(s.current);
   const remitAmount = sum(remit,'Expense');
   const metrics = [
-    ['Total income',money(s.income),'arrow-down-left','Salary '+money(salary),comparison(s.income,s.previousIncome,s.incomeGrowth)],
+    ['Total income',money(s.income),'arrow-down-left',t('Salary {0}',money(salary)),comparison(s.income,s.previousIncome,s.incomeGrowth)],
     ['Total expenses',money(s.expense),'receipt',comparison(s.expense,s.previousExpense,s.expenseGrowth)],
-    ['Net savings',money(s.income-s.expense),'piggy-bank',s.income ? rate((s.income-s.expense)/s.income)+' savings rate' : '—'],
-    ['Sent to Bangladesh',remit.length ? money(remitAmount) : '—','send',remit.length ? remit.length+' recorded '+(remit.length === 1 ? 'transfer' : 'transfers') : 'No recorded transfers'],
+    ['Net savings',money(s.income-s.expense),'piggy-bank',s.income ? t('{0} savings rate',rate((s.income-s.expense)/s.income)) : '—'],
+    ['Sent to Bangladesh',remit.length ? money(remitAmount) : '—','send',remit.length ? t(remit.length === 1 ? '{0} recorded transfer' : '{0} recorded transfers',remit.length) : t('No recorded transfers')],
   ];
   const target = Number(data.settings.target);
   const budgeted = s.budgets.reduce((total,b) => total+Number(b.amount),0);
@@ -296,30 +412,30 @@ function dashboard(s) {
   const fiscal = fiscalSeries();
   const yearIncome = fiscal.reduce((total,m) => total+m.income,0);
   const yearExpense = fiscal.reduce((total,m) => total+m.expense,0);
-  const budgetAmount = s.budgets.length ? money(Math.abs(s.budgetRemaining))+(s.budgetRemaining < 0 ? ' over' : ' left') : '—';
+  const budgetAmount = s.budgets.length ? t(s.budgetRemaining < 0 ? '{0} over' : '{0} left',money(Math.abs(s.budgetRemaining))) : '—';
   const plan =
-    planRow('Monthly budget',budgetAmount,budgeted ? money(budgetSpent)+' of '+money(budgeted) : 'No budget set',budgeted ? budgetSpent/budgeted : null,button(budgeted ? 'View budgets' : 'Add budget',budgeted ? 'navigate' : 'new-budgets','', '',budgeted ? 'Budgets' : ''),s.budgetRemaining < 0) +
-    planRow('Savings target',target ? money(Math.max(0,target-s.deposited))+' left' : '—',target ? money(s.deposited)+' of '+money(target) : 'No target set',target ? s.deposited/target : null,button(target ? 'View goals' : 'Set target',target ? 'navigate' : 'settings','','',target ? 'Savings' : ''));
+    planRow('Monthly budget',budgetAmount,budgeted ? t('{0} of {1}',money(budgetSpent),money(budgeted)) : t('No budget set'),budgeted ? budgetSpent/budgeted : null,button(budgeted ? 'View budgets' : 'Add budget',budgeted ? 'navigate' : 'new-budgets','', '',budgeted ? 'Budgets' : ''),s.budgetRemaining < 0) +
+    planRow('Savings target',target ? t('{0} left',money(Math.max(0,target-s.deposited))) : '—',target ? t('{0} of {1}',money(s.deposited),money(target)) : t('No target set'),target ? s.deposited/target : null,button(target ? 'View goals' : 'Set target',target ? 'navigate' : 'settings','','',target ? 'Savings' : ''));
   return `<div class="overview">
     <section class="panel balance-hero">
       <div>
-        <h2>Available to spend</h2><strong class="balance-value">${money(s.available)}</strong></div>
-      <div class="balance-secondary"><div><small>Total account balance</small><strong>${money(s.total)}</strong></div>
-      <div><small>Period</small><strong>${months[period.month-1]} ${period.year}</strong></div></div>
+        <h2>${t('Available to spend')}</h2><strong class="balance-value">${money(s.available)}</strong></div>
+      <div class="balance-secondary"><div><small>${t('Total account balance')}</small><strong>${money(s.total)}</strong></div>
+      <div><small>${t('Period')}</small><strong>${months[period.month-1]} ${period.year}</strong></div></div>
     </section>
     <div class="dashboard-kpis">${metrics.map(([title,value,icon,...details]) => `<div class="metric">
-      <div class="kpi-title"><span>${title}</span><i data-lucide="${icon}"></i></div><strong>${value}</strong>
+      <div class="kpi-title"><span>${t(title)}</span><i data-lucide="${icon}"></i></div><strong>${value}</strong>
       ${details.map(detail => `<small>${detail}</small>`).join('')}</div>`).join('')}</div>
     </div>
     <div class="dashboard-panels">
-      <section class="panel"><div class="panel-title"><h2>Daily cash flow</h2><small>${data.settings.currency}</small></div>
-        ${s.income || s.expense ? '<div class="chart"><canvas id="daily" role="img" aria-label="Daily income and expenses for the selected month"></canvas></div>' : '<p class="empty muted">No income or expenses recorded for this month.</p>'}</section>
-      <section class="panel"><div class="panel-title"><h2>Monthly plan</h2></div><div class="plan-stack">${plan}</div></section>
+      <section class="panel"><div class="panel-title"><h2>${t('Daily cash flow')}</h2><small>${data.settings.currency}</small></div>
+        ${s.income || s.expense ? `<div class="chart"><canvas id="daily" role="img" aria-label="${t('Daily income and expenses for the selected month')}"></canvas></div>` : `<p class="empty muted">${t('No income or expenses recorded for this month.')}</p>`}</section>
+      <section class="panel"><div class="panel-title"><h2>${t('Monthly plan')}</h2></div><div class="plan-stack">${plan}</div></section>
     </div>
     <div class="dashboard-panels">
-      <section class="panel"><div class="panel-title"><h2>Spending breakdown</h2><small>Share of monthly expenses</small></div>${expenseBreakdown(s.current,s.expense)}</section>
-      <section class="panel"><div class="panel-title"><h2>Financial year</h2><small>${fiscal[0].label} – ${fiscal.at(-1).label}</small></div>
-      ${yearIncome || yearExpense ? `<div class="chart"><canvas id="annual" role="img" aria-label="Monthly cash flow for the selected financial year"></canvas></div><details class="fiscal-table"><summary>Year totals and monthly figures</summary><p>${money(yearIncome)} income · ${money(yearExpense)} expenses · ${money(yearIncome-yearExpense)} net savings</p>${table(['Month','Income','Expenses'],fiscal.map(m => [m.label,money(m.income),money(m.expense)]))}</details>` : '<p class="empty muted">No income or expenses recorded for this financial year.</p>'}</section>
+      <section class="panel"><div class="panel-title"><h2>${t('Spending breakdown')}</h2><small>${t('Share of monthly expenses')}</small></div>${expenseBreakdown(s.current,s.expense)}</section>
+      <section class="panel"><div class="panel-title"><h2>${t('Financial year')}</h2><small>${fiscal[0].label} – ${fiscal.at(-1).label}</small></div>
+      ${yearIncome || yearExpense ? `<div class="chart"><canvas id="annual" role="img" aria-label="${t('Monthly cash flow for the selected financial year')}"></canvas></div><details class="fiscal-table"><summary>${t('Year totals and monthly figures')}</summary><p>${t('{0} income · {1} expenses · {2} net savings',money(yearIncome),money(yearExpense),money(yearIncome-yearExpense))}</p>${table(['Month','Income','Expenses'],fiscal.map(m => [m.label,money(m.income),money(m.expense)]))}</details>` : `<p class="empty muted">${t('No income or expenses recorded for this financial year.')}</p>`}</section>
     </div>
     ${heading('Monthly activity')}${transactionTable(s.current,false)}`;
 }
@@ -327,7 +443,7 @@ function dashboard(s) {
 function expenseBreakdown(items, expense) {
   const totals = new Map();
   items.filter(t => t.type === 'Expense').forEach(t => totals.set(t.category,(totals.get(t.category) || 0)+Number(t.base)));
-  if (!totals.size) return '<p class="empty muted">No expenses recorded for this month.</p>';
+  if (!totals.size) return `<p class="empty muted">${t('No expenses recorded for this month.')}</p>`;
   return `<ol class="rank-list">${[...totals].sort((a,b) => b[1]-a[1]).map(([id,total]) => `
     <li><div class="rank-facts"><strong>${escape(label('categories',id))}</strong><span>${money(total)} <small>· ${rate(total/expense)}</small></span></div>
     <span class="share-track" aria-hidden="true"><span style="width:${total/expense*100}%"></span></span></li>`).join('')}</ol>`;
@@ -338,16 +454,16 @@ function remittances(s) {
   const {sendingCountry,receivingCountry} = data.settings;
   const source = data.countryCurrencies[sendingCountry], payout = data.countryCurrencies[receivingCountry];
   return `<div class="dashboard-panels">
-    <section class="panel"><div class="panel-title"><h2>Sent this month</h2></div>
+    <section class="panel"><div class="panel-title"><h2>${t('Sent this month')}</h2></div>
       <strong class="estimate-result">${records.length ? money(sum(records,'Expense')) : '—'}</strong>
-      <p class="muted">${records.length ? records.length+' recorded '+(records.length === 1 ? 'transfer' : 'transfers') : 'No recorded transfers'}</p></section>
-    <section class="panel"><div class="panel-title"><h2>Remittance estimate</h2></div>
-      <p class="country-flow">${escape(countryNames.of(sendingCountry))} <span aria-hidden="true"><i data-lucide="arrow-right"></i></span><span class="sr-only">to</span> ${escape(countryNames.of(receivingCountry))}</p>
-      <div class="fields"><label>Amount sent (${source})<input id="remit-amount" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
-      <label>Payout currency<select id="remit-currency" aria-label="Payout currency">${options(currencyOptions(data.currencies),payout)}</select></label>
-      <label>Provider rate <span id="remit-rate-unit">${payout} per ${source}</span><input id="remit-rate" type="number" min="0.00000001" step="any" inputmode="decimal"></label></div>
+      <p class="muted">${records.length ? t(records.length === 1 ? '{0} recorded transfer' : '{0} recorded transfers',records.length) : t('No recorded transfers')}</p></section>
+    <section class="panel"><div class="panel-title"><h2>${t('Remittance estimate')}</h2></div>
+      <p class="country-flow">${escape(countryNames.of(sendingCountry))} <span aria-hidden="true"><i data-lucide="arrow-right"></i></span><span class="sr-only">${t('to')}</span> ${escape(countryNames.of(receivingCountry))}</p>
+      <div class="fields"><label>${t('Amount sent ({0})',source)}<input id="remit-amount" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
+      <label>${t('Payout currency')}<select id="remit-currency" aria-label="${t('Payout currency')}">${options(currencyOptions(data.currencies),payout)}</select></label>
+      <label>${t('Provider rate')} <span id="remit-rate-unit">${t('{0} per {1}',payout,source)}</span><input id="remit-rate" type="number" min="0.00000001" step="any" inputmode="decimal"></label></div>
       <output class="estimate-result" id="remit-estimate" for="remit-amount remit-currency remit-rate" aria-live="polite">—</output>
-      <p class="muted">Estimated amount before fees</p></section></div>
+      <p class="muted">${t('Estimated amount before fees')}</p></section></div>
     ${heading('Remittance history')}${transactionTable(records)}`;
 }
 
@@ -361,23 +477,23 @@ function renderCharts(s) {
   const css = getComputedStyle(document.documentElement);
   const color = css.getPropertyValue('--muted').trim();
   const gridColor = css.getPropertyValue('--line').trim();
-  const compact = new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1});
+  const compact = new Intl.NumberFormat(LOCALE(),{notation:'compact',maximumFractionDigits:1});
   for (const [id,series] of [['daily',daily],['annual',fiscalSeries()]]) {
     if (!$(id)) continue;
     charts.push(new Chart($(id),{
       type:'bar',
-      data:{labels:series.map(row => row.label),datasets:[['Income','income','--plot'],['Expenses','expense','--plot-alt']].map(([label,key,token]) => ({label,backgroundColor:css.getPropertyValue(token).trim(),borderRadius:3,data:series.map(row => row[key])}))},
+      data:{labels:series.map(row => row.label),datasets:[['Income','income','--plot'],['Expenses','expense','--plot-alt']].map(([label,key,token]) => ({label:t(label),backgroundColor:css.getPropertyValue(token).trim(),borderRadius:3,data:series.map(row => row[key])}))},
       options:{responsive:true,maintainAspectRatio:false,animation:false,color,
         plugins:{legend:{labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:item => item.dataset.label+' '+money(item.parsed.y)}}},
-        scales:{x:{grid:{display:false},ticks:{color,maxTicksLimit:id === 'daily' ? 10 : 12,maxRotation:0}},y:{beginAtZero:true,grid:{color:gridColor},ticks:{color,maxTicksLimit:6,callback:value => compact.format(value)}}}},
+        scales:{x:{reverse:lang === 'ar',grid:{display:false},ticks:{color,maxTicksLimit:id === 'daily' ? 10 : 12,maxRotation:0}},y:{beginAtZero:true,grid:{color:gridColor},ticks:{color,maxTicksLimit:6,callback:value => compact.format(value)}}}},
     }));
   }
 }
 function listTransactions(type) {
   const categories = data.categories.filter(c => c.type === type);
-  const controls = `<div class="toolbar"><label>Search<input id="search" type="search" value="${escape(search)}" placeholder="Amount, category, notes…"></label>
-    <label>Account<select id="filter-account">${options([['','All accounts'],...data.accounts.map(a => [a.id,a.name])],accountFilter)}</select></label>
-    <label>Category<select id="filter-category">${options([['','All categories'],...categories.map(c => [c.id,c.name])],categoryFilter)}</select></label></div>`;
+  const controls = `<div class="toolbar"><label>${t('Search')}<input id="search" type="search" value="${escape(search)}" placeholder="${t('Amount, category, notes…')}"></label>
+    <label>${t('Account')}<select id="filter-account">${options([['',t('All accounts')],...data.accounts.map(a => [a.id,a.name])],accountFilter)}</select></label>
+    <label>${t('Category')}<select id="filter-category">${options([['',t('All categories')],...categories.map(c => [c.id,c.name])],categoryFilter)}</select></label></div>`;
   return controls + '<div id="transaction-results"></div>';
 }
 function filterTransactions() {
@@ -391,22 +507,23 @@ function filterTransactions() {
 function savings(s) {
   const cards = data.goals.map(g => {
     const progress = Number(g.saved)/Number(g.target);
-    return `<article class="panel"><div class="section-title" style="margin-top:0"><h3>${escape(g.name)}</h3><span class="pill">${escape(g.status)}</span></div>
-      <p>${money(g.saved)} of ${money(g.target)} · ${rate(progress)}</p><progress max="1" value="${Math.min(1,progress)}" aria-label="${escape(g.name)} progress"></progress>
-      <p class="muted">${money(Math.max(0,g.target-g.saved))} remaining${g.date ? ' · Due '+escape(displayedDate(g.date)) : ''}</p><p>${escape(g.description)}</p>
+    return `<article class="panel"><div class="section-title" style="margin-top:0"><h3>${escape(g.name)}</h3><span class="pill">${escape(t(g.status))}</span></div>
+      <p>${t('{0} of {1}',money(g.saved),money(g.target))} · ${rate(progress)}</p><progress max="1" value="${Math.min(1,progress)}" aria-label="${escape(t('{0} progress',g.name))}"></progress>
+      <p class="muted">${t('{0} remaining',money(Math.max(0,g.target-g.saved)))}${g.date ? t('· Due {0}',escape(displayedDate(g.date))) : ''}</p><p>${escape(g.description)}</p>
       <div class="actions">${button('Deposit','deposit','plus','',g.id)}${button('Withdraw','withdraw','','',g.id)}</div><p></p>${editButtons('goals',g.id)}</article>`;
   }).join('');
-  return `<div class="metrics">${[['Deposits',sum(s.current,'Savings Deposit')],['Withdrawals',sum(s.current,'Savings Withdrawal')],['Net goal contributions',s.deposited]].map(([name,value]) => `<div class="metric"><small>${name}</small><strong>${money(value)}</strong></div>`).join('')}</div>
-    ${cards ? '<div class="grid goal-grid">'+cards+'</div>' : '<p class="panel muted">Create a savings goal to start tracking contributions.</p>'}
+  return `<div class="metrics">${[['Deposits',sum(s.current,'Savings Deposit')],['Withdrawals',sum(s.current,'Savings Withdrawal')],['Net goal contributions',s.deposited]].map(([name,value]) => `<div class="metric"><small>${t(name)}</small><strong>${money(value)}</strong></div>`).join('')}</div>
+    ${cards ? '<div class="grid goal-grid">'+cards+'</div>' : `<p class="panel muted">${t('Create a savings goal to start tracking contributions.')}</p>`}
     ${heading('Savings history')}${transactionTable(s.current.filter(t => t.goal))}`;
 }
 function render() {
   charts.forEach(chart => chart.destroy());
   charts = [];
   document.documentElement.dataset.theme = data.settings.theme.toLowerCase();
-  $('nav').innerHTML = Object.entries(sections).map(([name,icon]) => `<button type="button" data-action="navigate" data-id="${name}" ${name === page ? 'aria-current="page"' : ''}><i data-lucide="${icon}"></i>${name}</button>`).join('');
-  $('title').textContent = page;
-  $('subtitle').textContent = page === 'Dashboard' && data.settings.name ? 'Welcome, '+data.settings.name : '';
+  setLang(data.settings.language);
+  $('nav').innerHTML = Object.entries(sections).map(([name,icon]) => `<button type="button" data-action="navigate" data-id="${name}" ${name === page ? 'aria-current="page"' : ''}><i data-lucide="${icon}"></i>${t(name)}</button>`).join('');
+  $('title').textContent = t(page);
+  $('subtitle').textContent = page === 'Dashboard' && data.settings.name ? t('Welcome, {0}',data.settings.name) : '';
   let body, actions;
   const s = summary();
   const hasPeriod = ['Dashboard','Income','Loan','Expenses','Remittances','Savings','Budgets'].includes(page);
@@ -418,47 +535,47 @@ function render() {
     case 'Loan': {
       actions = button('Add loan','new-loans','plus','primary');
       if (!data.loans.length) {
-        body = '<p class="panel">Add a loan for each person you borrowed from.</p>';
+        body = `<p class="panel">${t('Add a loan for each person you borrowed from.')}</p>`;
         break;
       }
       const month = months[period.month-1]+' '+period.year;
       const summaries = data.loans.map(loan => ({loan,...loanSummary(loan)}));
       body = `<section class="loan-ledger loan-overview" aria-labelledby="loan-overview-title">
-        <div class="loan-period"><h2 id="loan-overview-title">Loan overview</h2><small>${month}</small></div>
+        <div class="loan-period"><h2 id="loan-overview-title">${t('Loan overview')}</h2><small>${month}</small></div>
         ${Array.from(loanTotals(summaries), ([currency,total]) => {
           const progress = (total.borrowed-total.balance)/total.borrowed;
           return `<div class="loan-total">
             <h3>${escape(currency)}</h3>
             <dl class="loan-figures">
-              <div class="loan-balance"><dt>Total outstanding</dt><dd>${money(total.balance/100,currency)}</dd></div>
-              <div><dt>Total borrowed</dt><dd>${money(total.borrowed/100,currency)}</dd></div>
-              <div><dt>Total repaid</dt><dd>${money(total.totalPaid/100,currency)}</dd></div>
-              <div><dt>Paid in ${month}</dt><dd>${money(total.paid/100,currency)}</dd></div>
-              ${total.left ? `<div><dt>Installments left in ${month}</dt><dd>${money(total.left/100,currency)}</dd></div>` : ''}
+              <div class="loan-balance"><dt>${t('Total outstanding')}</dt><dd>${money(total.balance/100,currency)}</dd></div>
+              <div><dt>${t('Total borrowed')}</dt><dd>${money(total.borrowed/100,currency)}</dd></div>
+              <div><dt>${t('Total repaid')}</dt><dd>${money(total.totalPaid/100,currency)}</dd></div>
+              <div><dt>${t('Paid in {0}',month)}</dt><dd>${money(total.paid/100,currency)}</dd></div>
+              ${total.left ? `<div><dt>${t('Installments left in {0}',month)}</dt><dd>${money(total.left/100,currency)}</dd></div>` : ''}
             </dl>
-            <small>${rate(progress)} repaid ? ${total.settled} of ${total.count} loans fully repaid</small>
-            <progress value="${progress}" max="1" aria-label="${escape(currency)} loan repayment progress"></progress>
+            <small>${t('{0} repaid · {1} of {2} loans fully repaid',rate(progress),total.settled,total.count)}</small>
+            <progress value="${progress}" max="1" aria-label="${escape(t('{0} loan repayment progress',currency))}"></progress>
           </div>`;
         }).join('')}
       </section>
       <section class="loan-ledger" aria-labelledby="loan-ledger-title">
-        <div class="loan-period"><h2 id="loan-ledger-title">Loans by lender</h2><small>Payments for ${month}</small></div>
+        <div class="loan-period"><h2 id="loan-ledger-title">${t('Loans by lender')}</h2><small>${t('Payments for {0}',month)}</small></div>
         ${summaries.map(({loan,due,paid,left,balance,monthlyPayments}) => {
           return `<article class="loan-entry" aria-labelledby="lender-${escape(loan.id)}">
-            <div><h3 id="lender-${escape(loan.id)}">${escape(loan.name)}</h3><small>Borrowed ${escape(displayedDate(loan.date))}${balance === 0 ? ' ? Fully repaid' : ''}</small></div>
+            <div><h3 id="lender-${escape(loan.id)}">${escape(loan.name)}</h3><small>${t('Borrowed {0}',escape(displayedDate(loan.date)))}${balance === 0 ? ' · '+t('Fully repaid') : ''}</small></div>
             <dl class="loan-figures">
-              <div class="loan-balance"><dt>Current balance</dt><dd>${money(balance,loan.currency)}</dd></div>
-              <div><dt>Amount borrowed</dt><dd>${money(loan.opening,loan.currency)}</dd></div>
-              <div><dt>Paid in selected month</dt><dd>${money(paid,loan.currency)}</dd></div>
-              ${loan.monthly ? `<div><dt>Monthly installment</dt><dd>${money(due,loan.currency)}</dd></div>
-                <div><dt>Still due this month</dt><dd>${money(left,loan.currency)}</dd></div>` : ''}
+              <div class="loan-balance"><dt>${t('Current balance')}</dt><dd>${money(balance,loan.currency)}</dd></div>
+              <div><dt>${t('Amount borrowed')}</dt><dd>${money(loan.opening,loan.currency)}</dd></div>
+              <div><dt>${t('Paid in selected month')}</dt><dd>${money(paid,loan.currency)}</dd></div>
+              ${loan.monthly ? `<div><dt>${t('Monthly installment')}</dt><dd>${money(due,loan.currency)}</dd></div>
+                <div><dt>${t('Still due this month')}</dt><dd>${money(left,loan.currency)}</dd></div>` : ''}
             </dl>
             <div class="loan-actions">
               ${button('Log repayment','repay','plus','primary',loan.id)}
               ${button('Edit loan','edit-loans','','',loan.id)}
             </div>
             ${monthlyPayments.length ? `<details class="loan-history">
-              <summary>${monthlyPayments.length} ${monthlyPayments.length === 1 ? 'payment' : 'payments'} in ${month}</summary>
+              <summary>${t(monthlyPayments.length === 1 ? '{0} payment in {1}' : '{0} payments in {1}',monthlyPayments.length,month)}</summary>
               ${transactionTable(monthlyPayments,true,loan)}
             </details>` : ''}
           </article>`;
@@ -485,25 +602,25 @@ function render() {
       break;
     case 'Budgets':
       actions = button('Add budget','new-budgets','plus','primary');
-      body = `<div class="metrics">${[['Budgeted',s.budgets.reduce((total,b) => total+Number(b.amount),0)],['Spent on budgeted categories',s.budgets.reduce((total,b) => total+b.spent,0)],['Budget remaining',s.budgetRemaining]].map(([title,value]) => `<div class="metric"><small>${title}</small><strong>${money(value)}</strong></div>`).join('')}</div>`+budgetTable(s.budgets);
+      body = `<div class="metrics">${[['Budgeted',s.budgets.reduce((total,b) => total+Number(b.amount),0)],['Spent on budgeted categories',s.budgets.reduce((total,b) => total+b.spent,0)],['Budget remaining',s.budgetRemaining]].map(([title,value]) => `<div class="metric"><small>${t(title)}</small><strong>${money(value)}</strong></div>`).join('')}</div>`+budgetTable(s.budgets);
       break;
     case 'Accounts': {
       const balances = accountBalances(data.today);
       actions = button('Transfer','transfer','arrow-left-right')+button('Add account','new-accounts','plus','primary');
-      body = table(['Account','Type','Opening Balance','Current Balance','Status','Actions'],data.accounts.map(a => [escape(a.name),escape(a.type),money(a.opening),money(balances[a.id]),escape(a.status),editButtons('accounts',a.id,false)]))+heading('Account transfer history')+transactionTable(data.transactions.filter(t => t.type === 'Account Transfer'));
+      body = table(['Account','Type','Opening Balance','Current Balance','Status','Actions'],data.accounts.map(a => [escape(a.name),escape(t(a.type)),money(a.opening),money(balances[a.id]),escape(t(a.status)),editButtons('accounts',a.id,false)]))+heading('Account transfer history')+transactionTable(data.transactions.filter(t => t.type === 'Account Transfer'));
       break;
     }
     case 'Recurring':
       actions = button('Post due transactions','run-recurring','play')+button('Add recurring rule','new-recurring','plus','primary');
-      body = table(['Type','Category','Amount','Account','Frequency','Next due','Status','Actions'],data.recurring.map(r => [escape(r.type),escape(label('categories',r.category)),money(r.amount),escape(label('accounts',r.account)),escape(r.frequency),escape(displayedDate(r.date)),escape(r.status),editButtons('recurring',r.id)]));
+      body = table(['Type','Category','Amount','Account','Frequency','Next due','Status','Actions'],data.recurring.map(r => [escape(t(r.type)),escape(label('categories',r.category)),money(r.amount),escape(label('accounts',r.account)),escape(t(r.frequency)),escape(displayedDate(r.date)),escape(t(r.status)),editButtons('recurring',r.id)]));
       break;
     case 'Categories':
       actions = button('Add category','new-categories','plus','primary');
-      body = table(['Category','Type','Status','Actions'],data.categories.map(c => [escape(c.name),escape(c.type),escape(c.status),editButtons('categories',c.id,false)]));
+      body = table(['Category','Type','Status','Actions'],data.categories.map(c => [escape(c.name),escape(t(c.type)),escape(t(c.status)),editButtons('categories',c.id,false)]));
       break;
     case 'Settings':
       actions = button('Edit settings','settings','settings','primary');
-      body = table(['Setting','Value'],[['User name',escape(data.settings.name || '—')],['Sending country',escape(countryNames.of(data.settings.sendingCountry))],['Receiving country',escape(countryNames.of(data.settings.receivingCountry))],['Base currency',escape(data.settings.currency)],['Timezone',escape(data.settings.timezone)],['Theme',escape(data.settings.theme)],['Date format',escape(data.settings.format)],['Monthly savings target',money(data.settings.target)],['Financial year start',months[data.settings.yearStart-1]]]);
+      body = table(['Setting','Value'],[['User name',escape(data.settings.name || '—')],['Sending country',escape(countryNames.of(data.settings.sendingCountry))],['Receiving country',escape(countryNames.of(data.settings.receivingCountry))],['Base currency',escape(data.settings.currency)],['Timezone',escape(data.settings.timezone)],['Theme',escape(t(data.settings.theme))],['Date format',escape(data.settings.format)],['Monthly savings target',money(data.settings.target)],['Financial year start',months[data.settings.yearStart-1]],['Language',escape(t(data.settings.language))]]);
   }
   $('header-actions').innerHTML = actions;
   $('content').innerHTML = (hasPeriod ? periodControls() : '') + body;
@@ -514,15 +631,14 @@ function render() {
 
 function editor(key,item = {}) {
   editing = {key,id:item.id};
-  $('editor-title').textContent = key === 'settings' ? 'Edit settings' : (item.id ? 'Edit ' : 'Add ') + ({
-    transactions:(item.type || 'transaction').toLowerCase(),budgets:'budget',goals:'savings goal',accounts:'account',categories:'category',recurring:'recurring rule',loans:'loan',
-  })[key];
+  const kind = {transactions:(item.type || 'transaction'),budgets:'budget',goals:'savings goal',accounts:'account',categories:'category',recurring:'recurring rule',loans:'loan'}[key];
+  $('editor-title').textContent = key === 'settings' ? t('Edit settings') : (item.id ? t('Edit {0}',t(kind)) : t('Add {0}',t(kind)));
   $('form-error').textContent = '';
   renderFields(key,item);
   $('editor').showModal();
 }
 function renderFields(key,item) {
-  const status = () => select('status','Status',['Active','Inactive'],item.status || 'Active');
+  const status = () => select('status','Status',translated(['Active','Inactive']),item.status || 'Active');
   const accountOptions = keep => entries(data.accounts,keep);
   const categoryOptions = (type,keep) => entries(data.categories.filter(c => c.type === type),keep);
   const amount = (name = 'amount',title = 'Amount',value = item.amount) => num(name,title,value,'0.01','0.01');
@@ -537,10 +653,10 @@ function renderFields(key,item) {
       const filterAccounts = (keep,savings) => accountOptions(keep).filter(([id]) => !isSavings || (data.accounts.find(a => a.id === id).type === 'Savings') === savings);
       html = field('date','Date',item.date || data.today,'date',`required max="${data.today}"`) + amount('amount',loan ? 'Amount paid' : 'Amount') +
         select('currency',loan ? 'Payment currency' : 'Currency',currencyOptions(data.currencies),currency) +
-        (currency !== data.settings.currency ? num('rate',`${data.settings.currency} per 1 ${currency}`,item.rate,'any','0.00000001') : '') +
-        (loan ? `<p class="wide">Repayment to ${escape(loan.name)}</p>` +
+        (currency !== data.settings.currency ? num('rate',t('{0} per 1 {1}',data.settings.currency,currency),item.rate,'any','0.00000001') : '') +
+        (loan ? `<p class="wide">${t('Repayment to {0}',escape(loan.name))}</p>` +
           field('loan','',loan.id,'hidden') + field('category','',item.category,'hidden') +
-          (currency !== loan.currency ? amount('loanCredit',`Amount credited to loan (${loan.currency})`,item.loanCredit || item.base) : '') :
+          (currency !== loan.currency ? amount('loanCredit',t('Amount credited to loan ({0})',loan.currency),item.loanCredit || item.base) : '') :
           isFlow ? select('category','Category',categoryOptions(type,item.category),item.category) : '') +
         (type !== 'Income' ? select('source','From account',filterAccounts(item.source,type === 'Savings Withdrawal'),item.source) : '') +
         (type !== 'Expense' ? select('destination','To account',filterAccounts(item.destination,type === 'Savings Deposit'),item.destination) : '') +
@@ -557,24 +673,24 @@ function renderFields(key,item) {
       break;
     case 'goals':
       html = field('name','Goal name',item.name,'text','required maxlength="120" list="goal-suggestions"') +
-        '<datalist id="goal-suggestions">'+['Emergency Fund','Future Investment','Family Savings','Travel Fund','New Laptop or PC','Business Fund','Personal Savings'].map(name => `<option value="${name}"></option>`).join('')+'</datalist>' +
+        '<datalist id="goal-suggestions">'+['Emergency Fund','Future Investment','Family Savings','Travel Fund','New Laptop or PC','Business Fund','Personal Savings'].map(name => `<option value="${t(name)}"></option>`).join('')+'</datalist>' +
         amount('target','Target amount',item.target) + num('initial','Initial saved amount',item.initial ?? 0) +
         field('date','Target date',item.date,'date') + notes('description','Description',item.description);
       break;
     case 'accounts':
       html = field('name','Account name',item.name,'text','required maxlength="120"') +
-        select('type','Account type',['Cash','Bank','Wallet','Savings'],item.type || 'Cash') +
-        num('opening',`Opening balance (${data.settings.currency})`,item.opening ?? 0,'0.01','-1000000000000') + status();
+        select('type','Account type',translated(['Cash','Bank','Wallet','Savings']),item.type || 'Cash') +
+        num('opening',t('Opening balance ({0})',data.settings.currency),item.opening ?? 0,'0.01','-1000000000000') + status();
       break;
     case 'categories':
       html = field('name','Category name',item.name,'text','required maxlength="120"') +
-        select('type','Transaction type',types.slice(0,2),item.type || 'Expense') + status();
+        select('type','Transaction type',translated(types.slice(0,2)),item.type || 'Expense') + status();
       break;
     case 'recurring': {
       const type = item.type || 'Expense';
-      html = select('type','Transaction type',types.slice(0,2),type) + select('category','Category',categoryOptions(type,item.category),item.category) +
-        amount('amount',`Amount (${data.settings.currency})`) + select('account','Account',accountOptions(item.account),item.account) +
-        select('frequency','Frequency',['Weekly','Monthly','Yearly'],item.frequency || 'Monthly') +
+      html = select('type','Transaction type',translated(types.slice(0,2)),type) + select('category','Category',categoryOptions(type,item.category),item.category) +
+        amount('amount',t('Amount ({0})',data.settings.currency)) + select('account','Account',accountOptions(item.account),item.account) +
+        select('frequency','Frequency',translated(['Weekly','Monthly','Yearly']),item.frequency || 'Monthly') +
         field('date','Next due date',item.date || data.today,'date','required') + status() + notes('description','Notes',item.description);
       break;
     }
@@ -590,7 +706,8 @@ function renderFields(key,item) {
         select('sendingCountry','Sending country',countryOptions(),item.sendingCountry) +
         select('receivingCountry','Receiving country',countryOptions(),item.receivingCountry) +
         select('currency','Base currency',currencyOptions(data.currencies),item.currency) +
-        select('theme','Theme',['Light','Dark','System'],item.theme) +
+        select('theme','Theme',translated(['Light','Dark','System']),item.theme) +
+        select('language','Language',translated(['English','Arabic']),item.language || 'English') +
         select('format','Date format',['DD/MM/YYYY','MM/DD/YYYY','YYYY-MM-DD'],item.format) +
         num('target','Monthly savings target',item.target) +
         select('yearStart','Financial year starts in',monthOptions,item.yearStart);
@@ -608,7 +725,7 @@ async function refresh() {
     data = await Promise.race([
       rpc('getFinance'),
       new Promise((_,reject) => {
-        timeout = setTimeout(() => reject(new Error('Google Apps Script did not respond. Reload the page or use Retry.')),25000);
+        timeout = setTimeout(() => reject(new Error(t('Google Apps Script did not respond. Reload the page or use Retry.'))),25000);
       }),
     ]);
   } finally {
@@ -633,7 +750,7 @@ document.addEventListener('input',event => {
 document.addEventListener('change',event => {
   const {id,name,value} = event.target;
   if (id === 'remit-currency') {
-    $('remit-rate-unit').textContent = value+' per '+data.countryCurrencies[data.settings.sendingCountry];
+    $('remit-rate-unit').textContent = t('{0} per {1}',value,data.countryCurrencies[data.settings.sendingCountry]);
     $('remit-rate').value = '';
     $('remit-estimate').textContent = '—';
   }
@@ -666,7 +783,10 @@ $('menu-toggle').addEventListener('click',() => {
 });
 $('menu-close').addEventListener('click',() => mobileMenu.close());
 mobileMenu.addEventListener('click',event => {
-  if (event.target === mobileMenu && event.clientX >= mobileMenu.getBoundingClientRect().right) mobileMenu.close();
+  if (event.target !== mobileMenu) return;
+  const rect = mobileMenu.getBoundingClientRect();
+  // The drawer sits on the inline-start edge, so the backdrop is on the opposite side.
+  if (lang === 'ar' ? event.clientX <= rect.left : event.clientX >= rect.right) mobileMenu.close();
 });
 mobileMenu.addEventListener('close',() => {
   $('sidebar').append($('nav'));
@@ -699,33 +819,33 @@ document.addEventListener('click',async event => {
     const category = salaryCategory();
     const rule = data.recurring.find(r => r.type === 'Income' && r.category === category?.id &&
       r.frequency === 'Monthly' && r.status === 'Active');
-    if (category?.status !== 'Active') return status('Enable the Monthly Salary category in Categories.',true);
+    if (category?.status !== 'Active') return status(t('Enable the Monthly Salary category in Categories.'),true);
     return editor('recurring',rule || {type:'Income',category:category.id,frequency:'Monthly'});
   }
   if (action === 'repay') {
     const category = loanCategory();
-    if (category?.status !== 'Active') return status('Enable the Loan Repayment category in Categories.',true);
+    if (category?.status !== 'Active') return status(t('Enable the Loan Repayment category in Categories.'),true);
     return editor('transactions',{type:'Expense',category:category.id,date:data.today,loan:id});
   }
   if (action === 'salary' || action === 'remit') {
     const category = action === 'salary' ? salaryCategory() : remittanceCategory();
-    if (category?.status !== 'Active') return status('Enable the '+(action === 'salary' ? 'Monthly Salary' : 'Money Sent to Bangladesh')+' category in Categories.',true);
+    if (category?.status !== 'Active') return status(t('Enable the {0} category in Categories.',action === 'salary' ? 'Monthly Salary' : 'Money Sent to Bangladesh'),true);
     return editor('transactions',{type:category.type,category:category.id,currency:action === 'remit' ? data.countryCurrencies[data.settings.sendingCountry] : data.settings.currency});
   }
   const transactionTypes = {income:'Income',expense:'Expense',deposit:'Savings Deposit',withdraw:'Savings Withdrawal',transfer:'Account Transfer'};
   if (transactionTypes[action]) return editor('transactions',{type:transactionTypes[action],goal:id});
-  if (verb === 'delete' && !window.confirm('Permanently delete this record?')) return;
+  if (verb === 'delete' && !window.confirm(t('Permanently delete this record?'))) return;
   target.disabled = true;
   try {
-    let message = 'Data refreshed.';
+    let message = t('Data refreshed.');
     if (verb === 'delete') {
       await rpc('deleteFinance',key,id);
-      message = 'Record deleted.';
+      message = t('Record deleted.');
     }
     let hasErrors = false;
     if (action === 'run-recurring') {
       const result = await rpc('runRecurring');
-      message = `Posted ${result.count} transaction(s).`;
+      message = t('Posted {0} transaction(s).',result.count);
       hasErrors = result.errors.length > 0;
       if (hasErrors) message += ' ' + result.errors.join(' · ');
     }
@@ -751,9 +871,9 @@ $('edit-form').addEventListener('submit',async event => {
     $('editor').close();
     try {
       await refresh();
-      status('Record saved.');
+      status(t('Record saved.'));
     } catch (error) {
-      status('Record saved. Refresh failed. '+error.message,true);
+      status(t('Record saved. Refresh failed. {0}',error.message),true);
     }
   } catch (error) {
     $('form-error').textContent = error.message;
