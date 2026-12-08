@@ -17,6 +17,21 @@ A personal finance dashboard for salary, extra income, loan repayments, expenses
 - **14 currencies** including SAR, BDT, PHP, IDR, PKR, INR, NPR, LKR, EGP, SDG, ETB, KES, UGX, and USD. The default base currency is SAR, and the app uses Asia/Riyadh dates.
 - **English or Saudi Arabic interface.** Settings → Language switches the whole dashboard to Arabic and flips the layout to right-to-left; money keeps Western digits (0-9) to match the sheet and bank output.
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Income records](docs/income.png) | ![Loan overview and lenders](docs/loan.png) |
+| ![Expenses list with search and filters](docs/expenses.png) | ![Remittance history and payout estimator](docs/remittances.png) |
+| ![Savings goals with progress](docs/savings.png) | ![Monthly budgets](docs/budgets.png) |
+| ![Accounts and balances](docs/accounts.png) | ![Recurring transactions](docs/recurring.png) |
+| ![Categories](docs/categories.png) | ![Settings with the Language option](docs/settings.png) |
+| ![Quick expense dialog](docs/quick-expense.png) | ![Dark theme dashboard](docs/dark-theme.png) |
+| ![Arabic right-to-left dashboard](docs/arabic-rtl.png) | ![Mobile dashboard](docs/mobile.png) |
+| ![Mobile navigation menu](docs/mobile-menu.png) | |
+
+*Captured from the local preview with sample data.*
+
 ## Set up your Google Sheet
 
 You need a Google account with access to Google Sheets and Apps Script. The Google-hosted setup uses the three source files below. Node.js is only used for local testing.
@@ -42,8 +57,8 @@ When upgrading an existing installation, run **setupDatabase** again after repla
 
 ### Monthly salary, extra income, and loan repayments
 
-- Go to **Income ? Set monthly salary**. Set your fixed salary, receiving account, and next payday. The rule creates income entries when you post due transactions or when your daily trigger runs. Use **Add income** for overtime, freelance work, or other irregular income. Use **Log salary** for manual entries if you are not using a salary rule for that payday.
-- Go to **Loan ? Add loan**. Enter who you borrowed from, the amount, the original currency, and the date you borrowed it. Leave the monthly installment blank if you pay different amounts each month.
+- Go to **Income → Set monthly salary**. Set your fixed salary, receiving account, and next payday. The rule creates income entries when you post due transactions or when your daily trigger runs. Use **Add income** for overtime, freelance work, or other irregular income. Use **Log salary** for manual entries if you are not using a salary rule for that payday.
+- Go to **Loan → Add loan**. Enter who you borrowed from, the amount, the original currency, and the date you borrowed it. Leave the monthly installment blank if you pay different amounts each month.
 - After each payment, choose **Log repayment** next to the lender and enter the actual payment date. Select any month to see the amount paid to each lender and expand the payment details. The current balance includes all repayments recorded through today.
 - If you previously started tracking with a reduced balance, keep that balance and its original tracking date when editing your existing record. Payments made before that date are already reflected in the recorded amount.
 
